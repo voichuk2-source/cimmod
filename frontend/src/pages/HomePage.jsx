@@ -155,6 +155,9 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Phone Repair Calculator Section */}
+      <PhoneRepairCalculator />
+
       {/* Prices Section */}
       <section id="prices" className="py-20 px-4 grid-bg">
         <div className="container mx-auto max-w-4xl">
