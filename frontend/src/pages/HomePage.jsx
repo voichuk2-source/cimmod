@@ -6,6 +6,7 @@ import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { toast } from 'sonner';
 import { mockServices, mockPrices, mockTestimonials, mockGallery } from '../mock';
+import PhoneRepairCalculator from '../components/PhoneRepairCalculator';
 
 const iconMap = {
   Laptop,
