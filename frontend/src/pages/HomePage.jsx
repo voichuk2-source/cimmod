@@ -60,6 +60,7 @@ const HomePage = () => {
           </div>
           <nav className="hidden md:flex items-center gap-6">
             <a href="#services" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Послуги</a>
+            <a href="#calculator" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Калькулятор</a>
             <a href="#prices" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Ціни</a>
             <a href="#gallery" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Галерея</a>
             <a href="#testimonials" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Відгуки</a>
