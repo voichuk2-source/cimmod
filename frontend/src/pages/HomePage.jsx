@@ -539,19 +539,19 @@ const HomePage = () => {
             <div>
               <h4 className="font-semibold text-white mb-4">Послуги</h4>
               <ul className="space-y-2 text-gray-400">
-                <li className="hover:text-orange-500 transition-colors cursor-pointer">Ремонт ноутбуків</li>
-                <li className="hover:text-orange-500 transition-colors cursor-pointer">Ремонт телефонів</li>
-                <li className="hover:text-orange-500 transition-colors cursor-pointer">Ремонт планшетів</li>
-                <li className="hover:text-orange-500 transition-colors cursor-pointer">Чистка приставок</li>
+                <li><Link to="/laptops" className="hover:text-orange-500 transition-colors">Ремонт ноутбуків</Link></li>
+                <li><Link to="/phones" className="hover:text-orange-500 transition-colors">Ремонт телефонів</Link></li>
+                <li><a href="#services" className="hover:text-orange-500 transition-colors">Ремонт планшетів</a></li>
+                <li><Link to="/laptop-cleaning" className="hover:text-orange-500 transition-colors">Чистка ноутбуків</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold text-white mb-4">Контакти</h4>
               <ul className="space-y-2 text-gray-400">
-                <li className="hover:text-orange-500 transition-colors">+38 097 417 8788</li>
-                <li>м. Одеса</li>
+                <li><a href="tel:+380974178788" className="hover:text-orange-500 transition-colors">+38 097 417 8788</a></li>
+                <li><Link to="/contacts" className="hover:text-orange-500 transition-colors">м. Одеса</Link></li>
                 <li>Пн-Сб: 10:00 - 18:00</li>
-                <li className="text-orange-500">cimm.od.ua</li>
+                <li><a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">@cimm.od.ua</a></li>
               </ul>
             </div>
           </div>
