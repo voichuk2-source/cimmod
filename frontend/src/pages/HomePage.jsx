@@ -400,7 +400,7 @@ const HomePage = () => {
                     value={contactForm.name}
                     onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
                     placeholder="Ваше ім'я"
-                    className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                    className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                   />
                 </div>
                 <div>
@@ -411,7 +411,7 @@ const HomePage = () => {
                     value={contactForm.email}
                     onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
                     placeholder="your@email.com"
-                    className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                    className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                   />
                 </div>
                 <div>
@@ -422,7 +422,7 @@ const HomePage = () => {
                     onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
                     placeholder="Ваше повідомлення..."
                     rows={4}
-                    className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                    className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                   />
                 </div>
                 <Button type="submit" className="w-full futuristic-btn bg-orange-500 hover:bg-orange-600 text-white border-0">
