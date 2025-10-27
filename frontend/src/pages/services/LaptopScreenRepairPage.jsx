@@ -186,7 +186,7 @@ const LaptopScreenRepairPage = () => {
           </div>
 
           {/* CTA */}
-          <div className="cta-card p-8 text-center cyber-border">
+          <div className="cta-card p-8 text-center cta-border">
             <h2 className="text-3xl font-bold text-white mb-4">Потрібна заміна екрану?</h2>
             <p className="text-gray-400 mb-6">Зателефонуйте нам для безкоштовної діагностики</p>
             <div className="flex flex-wrap gap-4 justify-center">
