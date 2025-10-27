@@ -100,6 +100,16 @@ const LaptopScreenRepairPage = () => {
                   </li>
                 ))}
               </ul>
+              
+              {/* Image */}
+              <div className="mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1721333088976-33173bdc59a2" 
+                  alt="Ремонт ноутбука"
+                  className="w-full h-48 object-cover"
+                />
+                <p className="text-xs text-gray-500 mt-2 text-center">Майстер за роботою</p>
+              </div>
             </div>
 
             <div className="glass-card p-8">
@@ -122,6 +132,48 @@ const LaptopScreenRepairPage = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+              
+              {/* Video Placeholder */}
+              <div className="mt-6 bg-gray-900/50 rounded-lg p-6 border border-orange-500/20 text-center">
+                <p className="text-gray-400 text-sm mb-2">📹 Процес заміни матриці</p>
+                <p className="text-xs text-gray-500">Наші роботи в <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">Instagram</a></p>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Process */}
+          <div className="glass-card p-8 mb-16">
+            <h2 className="text-2xl font-bold text-white mb-6 text-center">Детальний процес заміни екрану ноутбука</h2>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Monitor className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Визначення типу матриці</h3>
+                  <p className="text-gray-400">Спочатку ми визначаємо точну модель вашого ноутбука та тип матриці. Існують різні типи: TN, IPS, OLED. Також важливі параметри: роздільна здатність, частота оновлення, наявність сенсорного шару.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Wrench className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Розбирання кришки дисплею</h3>
+                  <p className="text-gray-400">Акуратно знімаємо пластикову рамку навколо екрану. У більшості ноутбуків вона тримається на защіпках. Потім викручуємо гвинти, які кріплять матрицю до металевої кришки.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Встановлення нової матриці</h3>
+                  <p className="text-gray-400">Від'єднуємо шлейф від старої матриці, встановлюємо нову, під'єднуємо шлейф. Збираємо кришку у зворотному порядку. Тестуємо зображення на різних кольорах та яскравості. Калібруємо кольори для найкращого відображення.</p>
+                </div>
               </div>
             </div>
           </div>
