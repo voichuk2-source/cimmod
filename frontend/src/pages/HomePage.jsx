@@ -432,7 +432,7 @@ const HomePage = () => {
                   value={bookingForm.name}
                   onChange={(e) => setBookingForm({...bookingForm, name: e.target.value})}
                   placeholder="Введіть ваше ім'я"
-                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <div>
