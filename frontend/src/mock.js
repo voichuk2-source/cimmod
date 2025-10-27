@@ -144,6 +144,101 @@ export const mockGallery = [
 
 export const mockBookings = [];
 
+// Laptop repair calculator data
+export const laptopRepairData = {
+  Apple: {
+    models: ['MacBook Pro 16" M3', 'MacBook Pro 14" M3', 'MacBook Air M2', 'MacBook Air M1', 'MacBook Pro 16" Intel', 'MacBook Pro 13" Intel'],
+    repairs: {
+      'Заміна екрану': { 'MacBook Pro 16" M3': 15000, 'MacBook Pro 14" M3': 12000, 'MacBook Air M2': 8000, 'MacBook Air M1': 7000, 'MacBook Pro 16" Intel': 10000, 'MacBook Pro 13" Intel': 8000 },
+      'Заміна батареї': { 'MacBook Pro 16" M3': 4500, 'MacBook Pro 14" M3': 4000, 'MacBook Air M2': 3000, 'MacBook Air M1': 2800, 'MacBook Pro 16" Intel': 3500, 'MacBook Pro 13" Intel': 3000 },
+      'Заміна клавіатури': { 'MacBook Pro 16" M3': 5000, 'MacBook Pro 14" M3': 4500, 'MacBook Air M2': 3500, 'MacBook Air M1': 3200, 'MacBook Pro 16" Intel': 4000, 'MacBook Pro 13" Intel': 3500 },
+      'Ремонт материнської плати': { 'MacBook Pro 16" M3': 8000, 'MacBook Pro 14" M3': 7000, 'MacBook Air M2': 5000, 'MacBook Air M1': 4500, 'MacBook Pro 16" Intel': 6000, 'MacBook Pro 13" Intel': 5000 },
+      'Заміна SSD': { 'MacBook Pro 16" M3': 6000, 'MacBook Pro 14" M3': 5500, 'MacBook Air M2': 4000, 'MacBook Air M1': 3500, 'MacBook Pro 16" Intel': 4500, 'MacBook Pro 13" Intel': 4000 },
+      'Ремонт після води': { 'MacBook Pro 16" M3': 5000, 'MacBook Pro 14" M3': 4500, 'MacBook Air M2': 3500, 'MacBook Air M1': 3000, 'MacBook Pro 16" Intel': 4000, 'MacBook Pro 13" Intel': 3500 }
+    }
+  },
+  Dell: {
+    models: ['XPS 15', 'XPS 13', 'Inspiron 15', 'Inspiron 14', 'Latitude 5540', 'Latitude 3520'],
+    repairs: {
+      'Заміна екрану': { 'XPS 15': 8000, 'XPS 13': 7000, 'Inspiron 15': 4000, 'Inspiron 14': 3500, 'Latitude 5540': 5000, 'Latitude 3520': 4000 },
+      'Заміна батареї': { 'XPS 15': 2500, 'XPS 13': 2200, 'Inspiron 15': 1500, 'Inspiron 14': 1300, 'Latitude 5540': 1800, 'Latitude 3520': 1500 },
+      'Заміна клавіатури': { 'XPS 15': 2000, 'XPS 13': 1800, 'Inspiron 15': 1200, 'Inspiron 14': 1000, 'Latitude 5540': 1400, 'Latitude 3520': 1200 },
+      'Ремонт материнської плати': { 'XPS 15': 6000, 'XPS 13': 5500, 'Inspiron 15': 3500, 'Inspiron 14': 3000, 'Latitude 5540': 4000, 'Latitude 3520': 3500 },
+      'Заміна SSD': { 'XPS 15': 3000, 'XPS 13': 2800, 'Inspiron 15': 2000, 'Inspiron 14': 1800, 'Latitude 5540': 2200, 'Latitude 3520': 2000 },
+      'Ремонт після води': { 'XPS 15': 4000, 'XPS 13': 3500, 'Inspiron 15': 2500, 'Inspiron 14': 2200, 'Latitude 5540': 3000, 'Latitude 3520': 2500 }
+    }
+  },
+  HP: {
+    models: ['Pavilion 15', 'Pavilion 14', 'ProBook 450', 'EliteBook 840', 'Envy 13', 'Omen 16'],
+    repairs: {
+      'Заміна екрану': { 'Pavilion 15': 4000, 'Pavilion 14': 3500, 'ProBook 450': 4500, 'EliteBook 840': 6000, 'Envy 13': 5000, 'Omen 16': 7000 },
+      'Заміна батареї': { 'Pavilion 15': 1500, 'Pavilion 14': 1300, 'ProBook 450': 1600, 'EliteBook 840': 2000, 'Envy 13': 1800, 'Omen 16': 2200 },
+      'Заміна клавіатури': { 'Pavilion 15': 1200, 'Pavilion 14': 1000, 'ProBook 450': 1300, 'EliteBook 840': 1600, 'Envy 13': 1400, 'Omen 16': 1800 },
+      'Ремонт материнської плати': { 'Pavilion 15': 3500, 'Pavilion 14': 3000, 'ProBook 450': 4000, 'EliteBook 840': 5000, 'Envy 13': 4500, 'Omen 16': 6000 },
+      'Заміна SSD': { 'Pavilion 15': 2000, 'Pavilion 14': 1800, 'ProBook 450': 2200, 'EliteBook 840': 2800, 'Envy 13': 2500, 'Omen 16': 3000 },
+      'Ремонт після води': { 'Pavilion 15': 2500, 'Pavilion 14': 2200, 'ProBook 450': 3000, 'EliteBook 840': 3500, 'Envy 13': 3200, 'Omen 16': 4000 }
+    }
+  },
+  Lenovo: {
+    models: ['ThinkPad X1 Carbon', 'ThinkPad T14', 'IdeaPad 3', 'IdeaPad 5', 'Legion 5', 'Legion 7'],
+    repairs: {
+      'Заміна екрану': { 'ThinkPad X1 Carbon': 7000, 'ThinkPad T14': 5000, 'IdeaPad 3': 3000, 'IdeaPad 5': 3500, 'Legion 5': 6000, 'Legion 7': 8000 },
+      'Заміна батареї': { 'ThinkPad X1 Carbon': 2200, 'ThinkPad T14': 1800, 'IdeaPad 3': 1200, 'IdeaPad 5': 1400, 'Legion 5': 2000, 'Legion 7': 2500 },
+      'Заміна клавіатури': { 'ThinkPad X1 Carbon': 1800, 'ThinkPad T14': 1500, 'IdeaPad 3': 1000, 'IdeaPad 5': 1200, 'Legion 5': 1600, 'Legion 7': 2000 },
+      'Ремонт материнської плати': { 'ThinkPad X1 Carbon': 5500, 'ThinkPad T14': 4500, 'IdeaPad 3': 2800, 'IdeaPad 5': 3200, 'Legion 5': 5000, 'Legion 7': 6500 },
+      'Заміна SSD': { 'ThinkPad X1 Carbon': 2800, 'ThinkPad T14': 2200, 'IdeaPad 3': 1600, 'IdeaPad 5': 1800, 'Legion 5': 2500, 'Legion 7': 3200 },
+      'Ремонт після води': { 'ThinkPad X1 Carbon': 3500, 'ThinkPad T14': 3000, 'IdeaPad 3': 2000, 'IdeaPad 5': 2300, 'Legion 5': 3200, 'Legion 7': 4000 }
+    }
+  }
+};
+
+// Laptop cleaning calculator data
+export const laptopCleaningData = {
+  regular: 400,
+  gaming: {
+    ASUS: [
+      { model: 'ROG Strix G15', price: 600 },
+      { model: 'ROG Strix G16', price: 650 },
+      { model: 'ROG Zephyrus G14', price: 650 },
+      { model: 'ROG Zephyrus G16', price: 700 },
+      { model: 'TUF Gaming F15', price: 550 },
+      { model: 'TUF Gaming A15', price: 550 }
+    ],
+    MSI: [
+      { model: 'GE76 Raider', price: 700 },
+      { model: 'GP66 Leopard', price: 600 },
+      { model: 'Katana GF66', price: 550 },
+      { model: 'Stealth 15M', price: 650 },
+      { model: 'Pulse GL66', price: 600 }
+    ],
+    Acer: [
+      { model: 'Predator Helios 300', price: 600 },
+      { model: 'Predator Triton 500', price: 700 },
+      { model: 'Nitro 5', price: 500 },
+      { model: 'Nitro 7', price: 550 }
+    ],
+    Lenovo: [
+      { model: 'Legion 5', price: 600 },
+      { model: 'Legion 5 Pro', price: 650 },
+      { model: 'Legion 7', price: 700 },
+      { model: 'IdeaPad Gaming 3', price: 500 }
+    ],
+    HP: [
+      { model: 'Omen 15', price: 600 },
+      { model: 'Omen 16', price: 650 },
+      { model: 'Omen 17', price: 700 },
+      { model: 'Victus 15', price: 550 },
+      { model: 'Victus 16', price: 600 }
+    ],
+    Dell: [
+      { model: 'Alienware m15 R7', price: 750 },
+      { model: 'Alienware x15 R2', price: 800 },
+      { model: 'G15 Gaming', price: 600 },
+      { model: 'G16 Gaming', price: 650 }
+    ]
+  }
+};
+
 // Phone repair calculator data
 export const phoneRepairData = {
   Apple: {
