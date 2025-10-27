@@ -518,7 +518,11 @@ const HomePage = () => {
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
               <h3 className="text-2xl font-bold neon-text mb-4">CIMM Computers</h3>
-              <p className="text-gray-400">Професійний ремонт та обслуговування комп'ютерної техніки в Одесі</p>
+              <p className="text-gray-400 mb-4">Професійний ремонт ноутбуків та телефонів в Одесі</p>
+              <p className="text-gray-400 text-sm">
+                Ми спеціалізуємось на ремонті та обслуговуванні сучасної електроніки. 
+                Безкоштовна діагностика, оригінальні запчастини, гарантія якості.
+              </p>
             </div>
             <div>
               <h4 className="font-semibold text-white mb-4">Послуги</h4>
