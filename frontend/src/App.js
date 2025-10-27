@@ -8,6 +8,8 @@ import AdminPage from "./pages/AdminPage";
 import ContactsPage from "./pages/ContactsPage";
 import LaptopScreenRepairPage from "./pages/services/LaptopScreenRepairPage";
 import PhoneScreenRepairPage from "./pages/services/PhoneScreenRepairPage";
+import PhoneBatteryRepairPage from "./pages/services/PhoneBatteryRepairPage";
+import LaptopHDDRepairPage from "./pages/services/LaptopHDDRepairPage";
 import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "./components/ui/sonner";
 
@@ -20,8 +22,10 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/phones" element={<PhonesPage />} />
           <Route path="/phones/screen-repair" element={<PhoneScreenRepairPage />} />
+          <Route path="/phones/battery-repair" element={<PhoneBatteryRepairPage />} />
           <Route path="/laptops" element={<LaptopsPage />} />
           <Route path="/laptops/screen-repair" element={<LaptopScreenRepairPage />} />
+          <Route path="/laptops/hdd-repair" element={<LaptopHDDRepairPage />} />
           <Route path="/laptop-cleaning" element={<LaptopCleaningPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/admin" element={<AdminPage />} />
