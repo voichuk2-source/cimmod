@@ -181,7 +181,7 @@ const ContactsPage = () => {
       </section>
 
       {/* Gallery Section */}
-      <section className="py-12 px-4 dark-section">
+      <section className="py-12 px-4 grid-bg">
         <div className="container mx-auto max-w-6xl relative z-10">
           <h2 className="text-3xl font-bold text-white mb-8 text-center">
             Наша <span className="neon-text">майстерня</span>
