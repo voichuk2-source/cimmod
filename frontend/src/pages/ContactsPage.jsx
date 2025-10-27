@@ -262,10 +262,10 @@ const ContactsPage = () => {
             <div>
               <h4 className="font-semibold text-white mb-4">Контакти</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="tel:+380974178788" className="hover:text-orange-500 transition-colors">+38 097 417 8788</a></li>
+                <li><a href="tel:+380974178788" className="hover:text-orange-400/80 transition-colors">+38 097 417 8788</a></li>
                 <li>м. Одеса</li>
                 <li>Пн-Сб: 10:00 - 18:00</li>
-                <li><a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">@cimm.od.ua</a></li>
+                <li><a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400/80 transition-colors">@cimm.od.ua</a></li>
               </ul>
             </div>
           </div>
