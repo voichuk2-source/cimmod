@@ -84,15 +84,15 @@ const PhoneScreenRepairPage = () => {
           {/* Description */}
           <div className="grid lg:grid-cols-2 gap-8 mb-16">
             <div className="glass-card p-8">
-              <h2 className="text-2xl font-bold text-white mb-6">Ознаки пошкодженого екрану</h2>
+              <h2 className="text-2xl font-bold text-white mb-6">Коли потрібна заміна екрану?</h2>
               <ul className="space-y-4">
                 {[
-                  'Тріщини або розбите скло',
-                  'Не працює сенсор (тач)',
-                  'Плями або смуги на дисплеї',
-                  'Відсутнє зображення',
-                  'Мерехтіння екрану',
-                  'Відшарування захисного скла'
+                  'Розбитий або тріснутий екран',
+                  'Темні плями або білі лінії на дисплеї',
+                  'Мерехтіння або рябіння зображення',
+                  'Відсутність зображення при включенні',
+                  'Вигоріння пікселів або плям',
+                  'Механічне пошкодження матриці'
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
@@ -100,6 +100,16 @@ const PhoneScreenRepairPage = () => {
                   </li>
                 ))}
               </ul>
+              
+              {/* Image */}
+              <div className="mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1636589150123-6d57c10527ce" 
+                  alt="Розбитий екран телефону"
+                  className="w-full h-48 object-cover"
+                />
+                <p className="text-xs text-gray-500 mt-2 text-center">Приклад пошкодженого екрану</p>
+              </div>
             </div>
 
             <div className="glass-card p-8">
@@ -122,6 +132,40 @@ const PhoneScreenRepairPage = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+              
+              {/* Video Placeholder */}
+              <div className="mt-6 bg-gray-900/50 rounded-lg p-6 border border-orange-500/20 text-center">
+                <p className="text-gray-400 text-sm mb-2">📹 Відео процесу ремонту</p>
+                <p className="text-xs text-gray-500">Дивіться наші роботи в <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">Instagram</a></p>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Process Description */}
+          <div className="glass-card p-8 mb-16">
+            <h2 className="text-2xl font-bold text-white mb-6 text-center">Детальний опис процесу</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-orange-500">1</span>
+                </div>
+                <h3 className="font-bold text-white mb-2">Діагностика</h3>
+                <p className="text-gray-400 text-sm">Майстер перевіряє тип пошкодження: тріщина тільки на склі, проблема з дисплеєм або сенсором. Визначаємо модель та тип необхідного модуля.</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-orange-500">2</span>
+                </div>
+                <h3 className="font-bold text-white mb-2">Розбирання</h3>
+                <p className="text-gray-400 text-sm">За допомогою спеціальних інструментів акуратно відкриваємо корпус телефону. Від'єднуємо всі шлейфи та знімаємо пошкоджений модуль дисплея.</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-orange-500">3</span>
+                </div>
+                <h3 className="font-bold text-white mb-2">Встановлення</h3>
+                <p className="text-gray-400 text-sm">Встановлюємо новий дисплейний модуль, під'єднуємо всі шлейфи, збираємо телефон. Тестуємо тач, дисплей, Face ID (якщо є).</p>
               </div>
             </div>
           </div>
