@@ -145,7 +145,7 @@ const PhoneBatteryRepairPage = () => {
             </p>
           </div>
 
-          <div className="cta-card p-8 text-center cyber-border">
+          <div className="cta-card p-8 text-center cta-border">
             <h2 className="text-3xl font-bold text-white mb-4">Телефон швидко розряджається?</h2>
             <p className="text-gray-400 mb-6">Замінимо батарею за 20-30 хвилин!</p>
             <div className="flex flex-wrap gap-4 justify-center">
