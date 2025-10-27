@@ -181,7 +181,7 @@ const PhonesPage = () => {
                       ))}
                     </ul>
                     <div className="text-orange-500 font-bold">{service.price}</div>
-                    {isClickable && (
+                    {(
                       <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity">
                         <span className="text-sm font-semibold">Детальніше</span>
                         <ArrowRight className="w-4 h-4" />
