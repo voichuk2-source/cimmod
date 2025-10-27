@@ -327,7 +327,7 @@ const HomePage = () => {
                   onChange={(e) => setBookingForm({...bookingForm, issue: e.target.value})}
                   placeholder="Опишіть що сталося з пристроєм..."
                   rows={4}
-                  className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <Button type="submit" className="w-full futuristic-btn bg-orange-500 hover:bg-orange-600 text-white border-0" size="lg">
