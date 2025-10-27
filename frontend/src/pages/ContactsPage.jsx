@@ -228,13 +228,13 @@ const ContactsPage = () => {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a href="tel:+380974178788" className="inline-block">
-                <button className="futuristic-btn bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold">
+                <button className="futuristic-btn bg-orange-500/90 hover:bg-orange-500 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300">
                   <Phone className="inline w-5 h-5 mr-2" />
                   Зателефонувати
                 </button>
               </a>
               <Link to="/#booking">
-                <button className="neon-border border-orange-500 text-orange-500 hover:bg-orange-500/10 bg-transparent px-8 py-3 rounded-lg font-semibold">
+                <button className="neon-border border-orange-500 text-orange-500 hover:bg-orange-500/10 hover:border-orange-400 bg-transparent px-8 py-3 rounded-lg font-semibold transition-all duration-300">
                   Записатися онлайн
                 </button>
               </Link>
