@@ -54,7 +54,7 @@ const LaptopScreenRepairPage = () => {
       </section>
 
       {/* Main Content */}
-      <section className="py-12 px-4 grid-bg">
+      <section className="py-12 px-4 dark-section">
         <div className="container mx-auto max-w-6xl relative z-10">
           
           {/* Key Benefits */}
