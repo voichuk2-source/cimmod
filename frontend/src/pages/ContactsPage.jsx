@@ -211,7 +211,7 @@ const ContactsPage = () => {
             </div>
           </div>
           <p className="text-center text-gray-400 mt-6 text-sm">
-            * Фото майстерні. Більше фото в нашому <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">Instagram</a>
+            * Фото майстерні. Більше фото в нашому <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400/80 transition-colors">Instagram</a>
           </p>
         </div>
       </section>
