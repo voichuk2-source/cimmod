@@ -37,7 +37,7 @@ const ContactsPage = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-12 px-4 grid-bg">
+      <section className="pt-32 pb-12 px-4 dark-section">
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-12">
             <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
