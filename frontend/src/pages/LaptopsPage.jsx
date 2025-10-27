@@ -155,10 +155,11 @@ const LaptopsPage = () => {
                 const getServiceLink = (index) => {
                   if (index === 0) return '/laptops/screen-repair'; // Заміна екрану
                   if (index === 1) return '/laptops/hdd-repair'; // Заміна HDD/SSD
-                  return '/laptops'; // Остальные пока без подстраниц
+                  if (index === 3) return '/laptop-cleaning'; // Чистка
+                  return '#services'; // Остальные пока на эту же страницу
                 };
                 
-                const isClickable = index === 0 || index === 1; // Первые две карточки кликабельны
+                const isClickable = true; // Все карточки кликабельны
                 
                 const CardContent = () => (
                   <>
