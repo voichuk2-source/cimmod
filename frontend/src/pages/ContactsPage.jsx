@@ -219,7 +219,7 @@ const ContactsPage = () => {
       {/* CTA Section */}
       <section className="py-12 px-4 dark-section">
         <div className="container mx-auto max-w-4xl relative z-10 text-center">
-          <div className="glass-card p-8 cyber-border">
+          <div className="cta-card p-8">
             <h2 className="text-3xl font-bold text-white mb-4">
               Готові відремонтувати вашу техніку?
             </h2>
