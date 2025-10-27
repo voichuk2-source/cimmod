@@ -148,7 +148,7 @@ const LaptopHDDRepairPage = () => {
             </p>
           </div>
 
-          <div className="glass-card p-8 text-center cyber-border">
+          <div className="cta-card p-8 text-center cyber-border">
             <h2 className="text-3xl font-bold text-white mb-4">Хочете прискорити ноутбук?</h2>
             <p className="text-gray-400 mb-6">Заміна HDD на SSD - найкраще рішення!</p>
             <div className="flex flex-wrap gap-4 justify-center">
