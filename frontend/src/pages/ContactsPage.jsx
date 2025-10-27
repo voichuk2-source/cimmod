@@ -254,9 +254,9 @@ const ContactsPage = () => {
             <div>
               <h4 className="font-semibold text-white mb-4">Послуги</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/laptops" className="hover:text-orange-500 transition-colors">Ремонт ноутбуків</Link></li>
-                <li><Link to="/phones" className="hover:text-orange-500 transition-colors">Ремонт телефонів</Link></li>
-                <li><Link to="/laptop-cleaning" className="hover:text-orange-500 transition-colors">Чистка ноутбуків</Link></li>
+                <li><Link to="/laptops" className="hover:text-orange-400/80 transition-colors">Ремонт ноутбуків</Link></li>
+                <li><Link to="/phones" className="hover:text-orange-400/80 transition-colors">Ремонт телефонів</Link></li>
+                <li><Link to="/laptop-cleaning" className="hover:text-orange-400/80 transition-colors">Чистка ноутбуків</Link></li>
               </ul>
             </div>
             <div>
