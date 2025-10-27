@@ -95,6 +95,16 @@ const PhoneBatteryRepairPage = () => {
                   </li>
                 ))}
               </ul>
+              
+              {/* Image */}
+              <div className="mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1525446517618-9a9e5430288b" 
+                  alt="Внутрішні компоненти телефону"
+                  className="w-full h-48 object-cover"
+                />
+                <p className="text-xs text-gray-500 mt-2 text-center">Процес заміни батареї</p>
+              </div>
             </div>
 
             <div className="glass-card p-8">
@@ -117,6 +127,48 @@ const PhoneBatteryRepairPage = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+              
+              {/* Video Placeholder */}
+              <div className="mt-6 bg-gray-900/50 rounded-lg p-6 border border-orange-500/20 text-center">
+                <p className="text-gray-400 text-sm mb-2">📹 Наші роботи по заміні батарей</p>
+                <p className="text-xs text-gray-500">Дивіться процес в <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">Instagram</a></p>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Process */}
+          <div className="glass-card p-8 mb-16">
+            <h2 className="text-2xl font-bold text-white mb-6 text-center">Як ми міняємо батарею</h2>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Battery className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Перевірка ємності батареї</h3>
+                  <p className="text-gray-400">Спочатку ми підключаємо телефон до діагностичного обладнання та перевіряємо реальну ємність батареї, кількість циклів зарядки та її загальний стан. Це допомагає визначити чи дійсно потрібна заміна.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Wrench className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Акуратне розбирання</h3>
+                  <p className="text-gray-400">За допомогою спеціальних інструментів відкриваємо корпус телефону. У сучасних смартфонах батарея приклеєна спеціальним клеєм, тому процес вимагає обережності та досвіду.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Встановлення нової батареї</h3>
+                  <p className="text-gray-400">Встановлюємо нову оригінальну батарею з правильною ємністю. Після установки калібруємо батарею - заряджаємо до 100% та перевіряємо всі показники. Телефон готовий до використання!</p>
+                </div>
               </div>
             </div>
           </div>
