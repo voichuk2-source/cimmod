@@ -7,7 +7,7 @@ import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
-import { mockServices, mockPrices, mockTestimonials, mockGallery } from '../mock';
+import { mockServices, mockPrices, mockTestimonials, mockGallery, mockFAQ } from '../mock';
 
 const iconMap = {
   Laptop,
