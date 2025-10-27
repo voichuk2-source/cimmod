@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Laptop, Smartphone, Tablet, Gamepad2, WashingMachine, HardDrive, Phone, Mail, MapPin, Clock, Star, CheckCircle2, Send, Zap } from 'lucide-react';
+import { Laptop, Smartphone, Tablet, Gamepad2, WashingMachine, HardDrive, Phone, Mail, MapPin, Clock, Star, CheckCircle2, Send, Zap, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
 import { mockServices, mockPrices, mockTestimonials, mockGallery } from '../mock';
-import PhoneRepairCalculator from '../components/PhoneRepairCalculator';
 
 const iconMap = {
   Laptop,
