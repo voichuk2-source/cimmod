@@ -6,12 +6,14 @@ import LaptopsPage from "./pages/LaptopsPage";
 import LaptopCleaningPage from "./pages/LaptopCleaningPage";
 import AdminPage from "./pages/AdminPage";
 import ContactsPage from "./pages/ContactsPage";
+import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "./components/ui/sonner";
 
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/phones" element={<PhonesPage />} />
