@@ -100,7 +100,7 @@ const ContactsPage = () => {
       </section>
 
       {/* Map and Directions */}
-      <section className="py-12 px-4 grid-bg">
+      <section className="py-12 px-4 dark-section">
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Map */}
