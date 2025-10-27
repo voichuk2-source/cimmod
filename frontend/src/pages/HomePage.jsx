@@ -157,6 +157,83 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* About Section */}
+      <section className="py-20 px-4 grid-bg">
+        <div className="container mx-auto max-w-4xl relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Про <span className="neon-text">майстерню</span>
+            </h2>
+            <p className="text-xl text-gray-400">CIMM - Ваш надійний партнер у ремонті техніки</p>
+          </div>
+          
+          <div className="glass-card p-8 space-y-6">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-4">Чому обирають нас?</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-semibold">Досвідчені майстри</p>
+                      <p className="text-gray-400 text-sm">Понад 10 років досвіду в ремонті електроніки</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-semibold">Оригінальні запчастини</p>
+                      <p className="text-gray-400 text-sm">Використовуємо тільки якісні та перевірені комплектуючі</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-semibold">Швидкий ремонт</p>
+                      <p className="text-gray-400 text-sm">Більшість ремонтів виконуємо за 1-2 години</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-4">Наші переваги</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-semibold">Безкоштовна діагностика</p>
+                      <p className="text-gray-400 text-sm">Визначимо проблему абсолютно безкоштовно</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-semibold">Гарантія на роботу</p>
+                      <p className="text-gray-400 text-sm">Надаємо гарантію на всі виконані роботи</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-white font-semibold">Чесні ціни</p>
+                      <p className="text-gray-400 text-sm">Прозора вартість без прихованих платежів</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div className="pt-6 border-t border-orange-500/20">
+              <p className="text-gray-300 text-center">
+                Ми працюємо в Одесі і надаємо послуги з ремонту ноутбуків, телефонів, планшетів та ігрових приставок. 
+                Наша майстерня обладнана сучасним інструментом для якісного та швидкого ремонту вашої техніки.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Calculators Section */}
       <section className="py-20 px-4 dark-section">
         <div className="container mx-auto relative z-10">
