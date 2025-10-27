@@ -157,8 +157,16 @@ const PhonesPage = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {repairServices.map((service, index) => {
                 const IconComponent = service.icon;
-                return (
-                  <div key={index} className="glass-card p-6 hover:scale-105 transition-transform duration-300">
+                // Определяем ссылку для каждой услуги
+                const getServiceLink = (index) => {
+                  if (index === 0) return '/phones/screen-repair'; // Заміна екрану
+                  return '/phones'; // Остальные пока без подстраниц
+                };
+                
+                const isClickable = index === 0; // Пока только первая карточка кликабельна
+                
+                const CardContent = () => (
+                  <>
                     <div className="w-14 h-14 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4">
                       <IconComponent className="w-7 h-7 text-orange-500 icon-glow" />
                     </div>
@@ -173,6 +181,26 @@ const PhonesPage = () => {
                       ))}
                     </ul>
                     <div className="text-orange-500 font-bold">{service.price}</div>
+                    {isClickable && (
+                      <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="text-sm font-semibold">Детальніше</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </div>
+                    )}
+                  </>
+                );
+                
+                return isClickable ? (
+                  <Link 
+                    key={index}
+                    to={getServiceLink(index)}
+                    className="glass-card p-6 hover:scale-105 transition-transform duration-300 block group cursor-pointer"
+                  >
+                    <CardContent />
+                  </Link>
+                ) : (
+                  <div key={index} className="glass-card p-6 hover:scale-105 transition-transform duration-300">
+                    <CardContent />
                   </div>
                 );
               })}
