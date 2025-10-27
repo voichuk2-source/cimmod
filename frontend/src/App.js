@@ -17,6 +17,7 @@ function App() {
           <Route path="/phones" element={<PhonesPage />} />
           <Route path="/laptops" element={<LaptopsPage />} />
           <Route path="/laptop-cleaning" element={<LaptopCleaningPage />} />
+          <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>
