@@ -443,7 +443,7 @@ const HomePage = () => {
                   value={bookingForm.phone}
                   onChange={(e) => setBookingForm({...bookingForm, phone: e.target.value})}
                   placeholder="+380 (XX) XXX-XX-XX"
-                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <div>
