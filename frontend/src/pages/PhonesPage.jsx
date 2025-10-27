@@ -190,7 +190,7 @@ const PhonesPage = () => {
                   </>
                 );
                 
-                return isClickable ? (
+                return (
                   <Link 
                     key={index}
                     to={getServiceLink(index)}
@@ -198,10 +198,6 @@ const PhonesPage = () => {
                   >
                     <CardContent />
                   </Link>
-                ) : (
-                  <div key={index} className="glass-card p-6 hover:scale-105 transition-transform duration-300">
-                    <CardContent />
-                  </div>
                 );
               })}
             </div>
