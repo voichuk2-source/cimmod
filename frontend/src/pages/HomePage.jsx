@@ -77,7 +77,7 @@ const HomePage = () => {
             <Link to="/laptop-cleaning" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Чистка</Link>
             <a href="#gallery" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Галерея</a>
             <a href="#testimonials" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Відгуки</a>
-            <a href="#contact" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Контакти</a>
+            <Link to="/contacts" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Контакти</Link>
           </nav>
           <a href="tel:+380974178788" className="neon-text font-semibold hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)] transition-all duration-300">
             +38 097 417 8788
