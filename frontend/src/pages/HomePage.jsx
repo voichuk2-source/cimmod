@@ -295,7 +295,7 @@ const HomePage = () => {
                   value={bookingForm.name}
                   onChange={(e) => setBookingForm({...bookingForm, name: e.target.value})}
                   placeholder="Введіть ваше ім'я"
-                  className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <div>
@@ -306,7 +306,7 @@ const HomePage = () => {
                   value={bookingForm.phone}
                   onChange={(e) => setBookingForm({...bookingForm, phone: e.target.value})}
                   placeholder="+380 (XX) XXX-XX-XX"
-                  className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <div>
@@ -316,7 +316,7 @@ const HomePage = () => {
                   value={bookingForm.device}
                   onChange={(e) => setBookingForm({...bookingForm, device: e.target.value})}
                   placeholder="Наприклад: iPhone 12, MacBook Pro, PlayStation 5"
-                  className="bg-white/5 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <div>
