@@ -95,6 +95,16 @@ const LaptopHDDRepairPage = () => {
                   </li>
                 ))}
               </ul>
+              
+              {/* Image */}
+              <div className="mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="https://images.pexels.com/photos/10558598/pexels-photo-10558598.jpeg" 
+                  alt="Апгрейд ноутбука"
+                  className="w-full h-48 object-cover"
+                />
+                <p className="text-xs text-gray-500 mt-2 text-center">Процес установки SSD</p>
+              </div>
             </div>
 
             <div className="glass-card p-8">
@@ -117,6 +127,48 @@ const LaptopHDDRepairPage = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+              
+              {/* Video Placeholder */}
+              <div className="mt-6 bg-gray-900/50 rounded-lg p-6 border border-orange-500/20 text-center">
+                <p className="text-gray-400 text-sm mb-2">📹 Апгрейд на SSD</p>
+                <p className="text-xs text-gray-500">Наші роботи в <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">Instagram</a></p>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Process */}
+          <div className="glass-card p-8 mb-16">
+            <h2 className="text-2xl font-bold text-white mb-6 text-center">Як відбувається апгрейд на SSD</h2>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <HardDrive className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Підбір SSD під ваш ноутбук</h3>
+                  <p className="text-gray-400">Спочатку ми визначаємо який інтерфейс підтримує ваш ноутбук: SATA (2.5"), M.2 SATA, або M.2 NVMe. Також враховуємо ваші потреби: для офісної роботи достатньо 256GB, для роботи з фото/відео краще 512GB або 1TB.</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Zap className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Клонування системи</h3>
+                  <p className="text-gray-400">За допомогою спеціального програмного забезпечення ми переносимо всю операційну систему, програми та файли зі старого HDD на новий SSD. Процес займає від 30 хвилин до 2 годин залежно від обсягу даних. Всі ваші налаштування та файли залишаються на місці!</p>
+                </div>
+              </div>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-2">Установка та оптимізація</h3>
+                  <p className="text-gray-400">Встановлюємо SSD в ноутбук, оптимізуємо налаштування Windows для роботи з SSD (вимикаємо дефрагментацію, увімкаємо TRIM). Тестуємо швидкість читання/запису. Після апгрейду ваш ноутбук працює як новий - швидше завантажується, програми відкриваються миттєво!</p>
+                </div>
               </div>
             </div>
           </div>
