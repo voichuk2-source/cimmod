@@ -215,6 +215,17 @@ input,
 textarea,
 select {
     color: #ffffff !important;
+    background-color: #111827 !important; /* gray-900 */
+}
+
+/* Override autofill styles */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #111827 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
 }
 
 /* Testimonial Cards */
