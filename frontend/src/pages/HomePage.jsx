@@ -453,7 +453,7 @@ const HomePage = () => {
                   value={bookingForm.device}
                   onChange={(e) => setBookingForm({...bookingForm, device: e.target.value})}
                   placeholder="Наприклад: iPhone 12, MacBook Pro, PlayStation 5"
-                  className="bg-gray-900 border-orange-500/30 text-white placeholder:text-gray-500"
+                  className="border-orange-500/30 text-white placeholder:text-gray-500"
                 />
               </div>
               <div>
