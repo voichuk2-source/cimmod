@@ -130,7 +130,7 @@ const LaptopsPage = () => {
 
       {/* Main Content */}
       <section className="pt-32 pb-20 px-4 dark-section min-h-screen">
-        <div className="container mx-auto max-w-4xl relative z-10">
+        <div className="container mx-auto max-w-6xl relative z-10">
           <Link to="/" className="inline-flex items-center gap-2 text-gray-400 hover:text-orange-500 mb-8 transition-colors">
             <ArrowLeft className="w-5 h-5" />
             Повернутися на головну
@@ -138,12 +138,90 @@ const LaptopsPage = () => {
 
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Калькулятор <span className="neon-text">ремонту</span> ноутбуків
+              Ремонт <span className="neon-text">ноутбуків</span> в Одесі
             </h1>
             <p className="text-xl text-gray-400">
-              Розрахуйте орієнтовну вартість ремонту вашого ноутбука
+              Професійний ремонт MacBook, Dell, HP, Lenovo, Asus та інших брендів
             </p>
           </div>
+
+          {/* Services Info */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">Наші <span className="neon-text">послуги</span></h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {laptopServices.map((service, index) => {
+                const IconComponent = service.icon;
+                return (
+                  <div key={index} className="glass-card p-6 hover:scale-105 transition-transform duration-300">
+                    <div className="w-14 h-14 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4">
+                      <IconComponent className="w-7 h-7 text-orange-500 icon-glow" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
+                    <p className="text-gray-400 mb-4">{service.description}</p>
+                    <ul className="space-y-2">
+                      {service.details.map((detail, idx) => (
+                        <li key={idx} className="text-sm text-gray-300 flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-orange-500 flex-shrink-0 mt-0.5" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Why Choose Us */}
+          <div className="mb-16">
+            <div className="glass-card p-8">
+              <h2 className="text-2xl font-bold text-white mb-6 text-center">Чому обирають нас?</h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-white mb-1">Досвід понад 10 років</h3>
+                    <p className="text-gray-400 text-sm">Ремонтуємо ноутбуки всіх брендів та моделей</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-white mb-1">Оригінальні запчастини</h3>
+                    <p className="text-gray-400 text-sm">Використовуємо тільки якісні комплектуючі з гарантією</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-white mb-1">Безкоштовна діагностика</h3>
+                    <p className="text-gray-400 text-sm">Визначимо проблему та назвемо точну ціну ремонту</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-orange-500" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-white mb-1">Гарантія на роботи</h3>
+                    <p className="text-gray-400 text-sm">Надаємо гарантію на всі види ремонту</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Calculator */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">
+              <span className="neon-text">Калькулятор</span> вартості ремонту
+            </h2>
 
           <div className="glass-card p-8">
             <div className="grid md:grid-cols-2 gap-6 mb-8">
