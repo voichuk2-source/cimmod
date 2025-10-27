@@ -159,10 +159,11 @@ const PhonesPage = () => {
                 // Определяем ссылку для каждой услуги
                 const getServiceLink = (index) => {
                   if (index === 0) return '/phones/screen-repair'; // Заміна екрану
+                  if (index === 1) return '/phones/battery-repair'; // Заміна батареї
                   return '/phones'; // Остальные пока без подстраниц
                 };
                 
-                const isClickable = index === 0; // Пока только первая карточка кликабельна
+                const isClickable = index === 0 || index === 1; // Первые две карточки кликабельны
                 
                 const CardContent = () => (
                   <>
