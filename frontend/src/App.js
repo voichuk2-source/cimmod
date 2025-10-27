@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import PhonesPage from "./pages/PhonesPage";
 import LaptopsPage from "./pages/LaptopsPage";
 import LaptopCleaningPage from "./pages/LaptopCleaningPage";
+import AdminPage from "./pages/AdminPage";
 import { Toaster } from "./components/ui/sonner";
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Route path="/phones" element={<PhonesPage />} />
           <Route path="/laptops" element={<LaptopsPage />} />
           <Route path="/laptop-cleaning" element={<LaptopCleaningPage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" richColors />
