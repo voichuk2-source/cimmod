@@ -52,6 +52,17 @@ const HomePage = () => {
 
   return (
     <div className="homepage">
+      <Helmet>
+        <title>CIMM Computers - Ремонт ноутбуків та телефонів в Одесі | Безкоштовна діагностика</title>
+        <meta name="description" content="Професійний ремонт ноутбуків, телефонів, планшетів та ігрових приставок в Одесі. Безкоштовна діагностика, гарантія якості, швидкий ремонт. ☎ +38 097 417 8788" />
+        <meta name="keywords" content="ремонт ноутбуків одеса, ремонт телефонів одеса, ремонт iphone, ремонт macbook, ремонт samsung, чистка ноутбуків, cimm одеса" />
+        <meta property="og:title" content="CIMM Computers - Ремонт техніки в Одесі" />
+        <meta property="og:description" content="Професійний ремонт ноутбуків та телефонів. Безкоштовна діагностика. Гарантія якості." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://cimm.od.ua" />
+        <meta property="og:image" content="https://customer-assets.emergentagent.com/job_gadget-fix-center/artifacts/50glehzf_IMG_0941.jpeg" />
+        <link rel="canonical" href="https://cimm.od.ua" />
+      </Helmet>
       {/* Header */}
       <header className="cyber-header fixed top-0 left-0 right-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
