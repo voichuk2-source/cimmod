@@ -223,7 +223,7 @@ const LaptopsPage = () => {
               <span className="neon-text">Калькулятор</span> вартості ремонту
             </h2>
 
-          <div className="glass-card p-8">
+            <div className="glass-card p-8">
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               {/* Brand Selection */}
               <div>
