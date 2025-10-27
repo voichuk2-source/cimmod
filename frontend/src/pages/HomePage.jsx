@@ -79,7 +79,7 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight">
-                Професійний ремонт техніки в
+                Професійний ремонт ноутбуків та телефонів в
                 <span className="neon-text"> Одесі</span>
               </h1>
               <p className="text-xl text-gray-300">
