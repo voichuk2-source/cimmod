@@ -186,7 +186,7 @@ const PhoneScreenRepairPage = () => {
           </div>
 
           {/* CTA */}
-          <div className="glass-card p-8 text-center cyber-border">
+          <div className="cta-card p-8 text-center cyber-border">
             <h2 className="text-3xl font-bold text-white mb-4">Розбитий екран?</h2>
             <p className="text-gray-400 mb-6">Ми відремонтуємо за 30-60 хвилин!</p>
             <div className="flex flex-wrap gap-4 justify-center">
