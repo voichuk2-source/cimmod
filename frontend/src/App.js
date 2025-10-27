@@ -5,6 +5,7 @@ import PhonesPage from "./pages/PhonesPage";
 import LaptopsPage from "./pages/LaptopsPage";
 import LaptopCleaningPage from "./pages/LaptopCleaningPage";
 import AdminPage from "./pages/AdminPage";
+import ContactsPage from "./pages/ContactsPage";
 import { Toaster } from "./components/ui/sonner";
 
 function App() {
