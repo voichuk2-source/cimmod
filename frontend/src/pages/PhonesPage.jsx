@@ -5,7 +5,6 @@ import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { phoneRepairData } from '../mock';
-import { Helmet } from 'react-helmet';
 
 const PhonesPage = () => {
   const [selectedBrand, setSelectedBrand] = useState('');
