@@ -191,15 +191,30 @@ html {
     box-shadow: 0 0 20px rgba(255, 140, 0, 0.1);
 }
 
-/* Input Fields */
+/* Input Fields - FIXED FOR BETTER READABILITY */
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
     outline: none;
     border-color: #ff8c00;
     box-shadow: 
         0 0 0 3px rgba(255, 140, 0, 0.1),
         0 0 20px rgba(255, 140, 0, 0.2);
     transition: all 0.3s ease;
+}
+
+/* Fix placeholder color for better readability */
+input::placeholder,
+textarea::placeholder {
+    color: rgba(156, 163, 175, 0.6) !important;
+    opacity: 1;
+}
+
+/* Ensure input text is always readable */
+input,
+textarea,
+select {
+    color: #ffffff !important;
 }
 
 /* Testimonial Cards */
@@ -336,4 +351,26 @@ a {
 
 .cyber-border:hover::before {
     opacity: 1;
+}
+
+/* Info Box Styling */
+.info-box {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid #ff8c00;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+/* Feature List */
+.feature-list li {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.feature-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #ff8c00;
+    font-weight: bold;
 }
