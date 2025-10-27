@@ -157,8 +157,54 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Phone Repair Calculator Section */}
-      <PhoneRepairCalculator />
+      {/* Calculators Section */}
+      <section className="py-20 px-4 dark-section">
+        <div className="container mx-auto relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              <span className="neon-text">Калькулятори</span> вартості
+            </h2>
+            <p className="text-xl text-gray-400">Розрахуйте орієнтовну вартість ремонту або чистки</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <Link to="/phones" className="glass-card p-6 group hover:scale-105 transition-transform duration-300">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <Smartphone className="w-8 h-8 text-orange-500 icon-glow" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Ремонт телефонів</h3>
+              <p className="text-gray-400 mb-4">Apple, Samsung, Xiaomi, Huawei</p>
+              <div className="flex items-center gap-2 text-orange-500">
+                <span>Розрахувати</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </Link>
+
+            <Link to="/laptops" className="glass-card p-6 group hover:scale-105 transition-transform duration-300">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <Laptop className="w-8 h-8 text-orange-500 icon-glow" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Ремонт ноутбуків</h3>
+              <p className="text-gray-400 mb-4">Apple, Dell, HP, Lenovo</p>
+              <div className="flex items-center gap-2 text-orange-500">
+                <span>Розрахувати</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </Link>
+
+            <Link to="/laptop-cleaning" className="glass-card p-6 group hover:scale-105 transition-transform duration-300">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <WashingMachine className="w-8 h-8 text-orange-500 icon-glow" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Чистка ноутбуків</h3>
+              <p className="text-gray-400 mb-4">Звичайні та ігрові ноутбуки</p>
+              <div className="flex items-center gap-2 text-orange-500">
+                <span>Розрахувати</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Prices Section */}
       <section id="prices" className="py-20 px-4 grid-bg">
