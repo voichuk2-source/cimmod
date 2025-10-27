@@ -53,20 +53,20 @@ const ContactsPage = () => {
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {/* Phone */}
-            <div className="glass-card p-6 text-center group hover:scale-105 transition-transform duration-300">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <div className="glass-card p-6 text-center group transition-all duration-300 hover:border-orange-500/50">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 transition-all duration-300">
                 <Phone className="w-8 h-8 text-orange-500 icon-glow" />
               </div>
               <h3 className="text-lg font-bold text-white mb-2">Телефон</h3>
-              <a href="tel:+380974178788" className="text-orange-500 hover:text-orange-400 transition-colors">
+              <a href="tel:+380974178788" className="text-orange-500 hover:text-orange-400/80 transition-colors">
                 +38 097 417 8788
               </a>
               <p className="text-gray-400 text-sm mt-2">Передзвоніть для запису</p>
             </div>
 
             {/* Address */}
-            <div className="glass-card p-6 text-center group hover:scale-105 transition-transform duration-300">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <div className="glass-card p-6 text-center group transition-all duration-300 hover:border-orange-500/50">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 transition-all duration-300">
                 <MapPin className="w-8 h-8 text-orange-500 icon-glow" />
               </div>
               <h3 className="text-lg font-bold text-white mb-2">Адреса</h3>
@@ -75,8 +75,8 @@ const ContactsPage = () => {
             </div>
 
             {/* Hours */}
-            <div className="glass-card p-6 text-center group hover:scale-105 transition-transform duration-300">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <div className="glass-card p-6 text-center group transition-all duration-300 hover:border-orange-500/50">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 transition-all duration-300">
                 <Clock className="w-8 h-8 text-orange-500 icon-glow" />
               </div>
               <h3 className="text-lg font-bold text-white mb-2">Години роботи</h3>
@@ -85,12 +85,12 @@ const ContactsPage = () => {
             </div>
 
             {/* Instagram */}
-            <div className="glass-card p-6 text-center group hover:scale-105 transition-transform duration-300">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+            <div className="glass-card p-6 text-center group transition-all duration-300 hover:border-orange-500/50">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 transition-all duration-300">
                 <Instagram className="w-8 h-8 text-orange-500 icon-glow" />
               </div>
               <h3 className="text-lg font-bold text-white mb-2">Instagram</h3>
-              <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400 transition-colors">
+              <a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400/80 transition-colors">
                 @cimm.od.ua
               </a>
               <p className="text-gray-400 text-sm mt-2">Наші роботи</p>
