@@ -24,10 +24,10 @@ const ContactsPage = () => {
             <div className="text-sm text-gray-400 hidden md:block">Комп'ютери та Ремонт</div>
           </Link>
           <nav className="hidden md:flex items-center gap-6">
-            <Link to="/" className="text-gray-300 hover:text-orange-500 transition-all duration-300">Головна</Link>
-            <Link to="/phones" className="text-gray-300 hover:text-orange-500 transition-all duration-300">Телефони</Link>
-            <Link to="/laptops" className="text-gray-300 hover:text-orange-500 transition-all duration-300">Ноутбуки</Link>
-            <Link to="/laptop-cleaning" className="text-gray-300 hover:text-orange-500 transition-all duration-300">Чистка</Link>
+            <Link to="/" className="text-gray-300 hover:text-orange-400/80 transition-all duration-300">Головна</Link>
+            <Link to="/phones" className="text-gray-300 hover:text-orange-400/80 transition-all duration-300">Телефони</Link>
+            <Link to="/laptops" className="text-gray-300 hover:text-orange-400/80 transition-all duration-300">Ноутбуки</Link>
+            <Link to="/laptop-cleaning" className="text-gray-300 hover:text-orange-400/80 transition-all duration-300">Чистка</Link>
             <Link to="/contacts" className="text-orange-500">Контакти</Link>
           </nav>
           <a href="tel:+380974178788" className="neon-text font-semibold hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)] transition-all duration-300">
