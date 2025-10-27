@@ -69,6 +69,60 @@ async def get_status_checks():
     
     return status_checks
 
+# Admin authentication
+SECRET_KEY = os.environ.get('ADMIN_SECRET', 'your-secret-key-change-in-production')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
+security = HTTPBearer()
+
+def create_token(data: dict):
+    return jwt.encode(data, SECRET_KEY, algorithm="HS256")
+
+def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    try:
+        payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=["HS256"])
+        return payload
+    except jwt.PyJWTError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+# Admin endpoints
+@api_router.post("/admin/login")
+async def admin_login(login: AdminLogin):
+    if login.password == ADMIN_PASSWORD:
+        token = create_token({"admin": True})
+        return {"token": token, "message": "Login successful"}
+    raise HTTPException(status_code=401, detail="Invalid password")
+
+@api_router.get("/admin/calculator-data")
+async def get_calculator_data(user = Depends(verify_token)):
+    # Get all calculator data from database
+    phone_data = await db.calculator_data.find_one({"type": "phone"})
+    laptop_data = await db.calculator_data.find_one({"type": "laptop"})
+    cleaning_data = await db.calculator_data.find_one({"type": "laptop-cleaning"})
+    
+    return {
+        "phone": phone_data.get("data") if phone_data else None,
+        "laptop": laptop_data.get("data") if laptop_data else None,
+        "laptop_cleaning": cleaning_data.get("data") if cleaning_data else None
+    }
+
+@api_router.put("/admin/calculator-data")
+async def update_calculator_data(update: UpdateCalculatorData, user = Depends(verify_token)):
+    # Update calculator data in database
+    result = await db.calculator_data.update_one(
+        {"type": update.type},
+        {"$set": {"data": update.data, "type": update.type}},
+        upsert=True
+    )
+    return {"message": "Data updated successfully", "type": update.type}
+
+# Public endpoints for calculator data
+@api_router.get("/calculator-data/{data_type}")
+async def get_public_calculator_data(data_type: str):
+    data = await db.calculator_data.find_one({"type": data_type})
+    if not data:
+        raise HTTPException(status_code=404, detail="Data not found")
+    return data.get("data", {})
+
 # Include the router in the main app
 app.include_router(api_router)
 
