@@ -217,7 +217,7 @@ const ContactsPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 px-4 grid-bg">
+      <section className="py-12 px-4 dark-section">
         <div className="container mx-auto max-w-4xl relative z-10 text-center">
           <div className="glass-card p-8 cyber-border">
             <h2 className="text-3xl font-bold text-white mb-4">
