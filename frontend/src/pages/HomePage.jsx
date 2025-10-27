@@ -147,8 +147,25 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {mockServices.map((service) => {
               const IconComponent = iconMap[service.icon];
+              // Определяем куда ведет каждая услуга
+              const getServiceLink = (id) => {
+                switch(id) {
+                  case 1: return '/laptops'; // Ремонт ноутбуків
+                  case 2: return '/laptop-cleaning'; // Чистка ноутбуків
+                  case 3: return '/phones'; // Ремонт телефонів
+                  case 4: return '/phones'; // Ремонт планшетів (пока на phones)
+                  case 5: return '/laptop-cleaning'; // Чистка приставок (пока на cleaning)
+                  case 6: return '/laptops'; // Модернізація (на laptops)
+                  default: return '#services';
+                }
+              };
+              
               return (
-                <div key={service.id} className="glass-card p-6 group">
+                <Link 
+                  to={getServiceLink(service.id)} 
+                  key={service.id} 
+                  className="glass-card p-6 group hover:scale-105 transition-all duration-300 cursor-pointer block"
+                >
                   <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                     <IconComponent className="w-8 h-8 text-orange-500 icon-glow" />
                   </div>
@@ -162,7 +179,11 @@ const HomePage = () => {
                       </li>
                     ))}
                   </ul>
-                </div>
+                  <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-sm font-semibold">Дізнатися більше</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+                </Link>
               );
             })}
           </div>
