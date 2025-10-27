@@ -154,7 +154,7 @@ const HomePage = () => {
                   case 2: return '/laptop-cleaning'; // Чистка ноутбуків
                   case 3: return '/phones'; // Ремонт телефонів
                   case 4: return '/phones'; // Ремонт планшетів (пока на phones)
-                  case 5: return '/laptop-cleaning'; // Чистка приставок (пока на cleaning)
+                  case 5: return '#services'; // Чистка приставок (пока без страницы)
                   case 6: return '/laptops'; // Модернізація (на laptops)
                   default: return '#services';
                 }
