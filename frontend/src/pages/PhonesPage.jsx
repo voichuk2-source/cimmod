@@ -204,7 +204,7 @@ const PhonesPage = () => {
           </div>
 
           {/* Calculator Section */}
-          <div className="mb-16">
+          <div className="mb-16" id="calculator">
             <h2 className="text-3xl font-bold text-white mb-8 text-center">
               <span className="neon-text">Калькулятор</span> вартості ремонту
             </h2>
