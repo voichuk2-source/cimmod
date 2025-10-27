@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet';
 import { Laptop, Smartphone, Tablet, Gamepad2, WashingMachine, HardDrive, Phone, Mail, MapPin, Clock, Star, CheckCircle2, Send, Zap, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
