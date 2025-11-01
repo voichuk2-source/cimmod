@@ -145,18 +145,20 @@ const HomePage = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Наші <span className="neon-text">послуги</span></h2>
             <p className="text-xl text-gray-400">Професійний ремонт та обслуговування вашої техніки</p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {mockServices.map((service) => {
               const IconComponent = iconMap[service.icon];
-              // Определяем куда ведет каждая услуга
+              // Визначаємо куди веде кожна послуга
               const getServiceLink = (id) => {
                 switch(id) {
                   case 1: return '/laptops'; // Ремонт ноутбуків
                   case 2: return '/laptop-cleaning'; // Чистка ноутбуків
                   case 3: return '/phones'; // Ремонт телефонів
-                  case 4: return '/phones'; // Ремонт планшетів (пока на phones)
-                  case 5: return '#services'; // Чистка приставок (пока без страницы)
-                  case 6: return '/laptops'; // Модернізація (на laptops)
+                  case 4: return '/phones'; // Ремонт планшетів
+                  case 5: return '#services'; // Обслуговування консолей
+                  case 6: return '/laptops'; // Модернізація
+                  case 7: return '#services'; // Збірка ПК
+                  case 8: return '#services'; // Ремонт зарядних
                   default: return '#services';
                 }
               };
