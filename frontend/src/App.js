@@ -12,27 +12,30 @@ import PhoneBatteryRepairPage from "./pages/services/PhoneBatteryRepairPage";
 import LaptopHDDRepairPage from "./pages/services/LaptopHDDRepairPage";
 import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "./components/ui/sonner";
+import { ThemeProvider } from "./context/ThemeContext";
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/phones" element={<PhonesPage />} />
-          <Route path="/phones/screen-repair" element={<PhoneScreenRepairPage />} />
-          <Route path="/phones/battery-repair" element={<PhoneBatteryRepairPage />} />
-          <Route path="/laptops" element={<LaptopsPage />} />
-          <Route path="/laptops/screen-repair" element={<LaptopScreenRepairPage />} />
-          <Route path="/laptops/hdd-repair" element={<LaptopHDDRepairPage />} />
-          <Route path="/laptop-cleaning" element={<LaptopCleaningPage />} />
-          <Route path="/contacts" element={<ContactsPage />} />
-          <Route path="/admin" element={<AdminPage />} />
-        </Routes>
-      </BrowserRouter>
-      <Toaster position="top-right" richColors />
-    </div>
+    <ThemeProvider>
+      <div className="App">
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/phones" element={<PhonesPage />} />
+            <Route path="/phones/screen-repair" element={<PhoneScreenRepairPage />} />
+            <Route path="/phones/battery-repair" element={<PhoneBatteryRepairPage />} />
+            <Route path="/laptops" element={<LaptopsPage />} />
+            <Route path="/laptops/screen-repair" element={<LaptopScreenRepairPage />} />
+            <Route path="/laptops/hdd-repair" element={<LaptopHDDRepairPage />} />
+            <Route path="/laptop-cleaning" element={<LaptopCleaningPage />} />
+            <Route path="/contacts" element={<ContactsPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+          </Routes>
+        </BrowserRouter>
+        <Toaster position="top-right" richColors />
+      </div>
+    </ThemeProvider>
   );
 }
 
