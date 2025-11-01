@@ -576,14 +576,15 @@ const HomePage = () => {
       {/* Footer */}
       <footer className="cyber-footer py-12 px-4">
         <div className="container mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <h3 className="text-2xl font-bold neon-text mb-4">CIMM Computers</h3>
               <p className="text-gray-400 mb-4">Професійний ремонт ноутбуків та телефонів в Одесі</p>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-sm mb-4">
                 Ми спеціалізуємось на ремонті та обслуговуванні сучасної електроніки. 
                 Безкоштовна діагностика, оригінальні запчастини, гарантія якості.
               </p>
+              <SocialLinks iconSize="w-5 h-5" />
             </div>
             <div>
               <h4 className="font-semibold text-white mb-4">Послуги</h4>
@@ -592,6 +593,17 @@ const HomePage = () => {
                 <li><Link to="/phones" className="hover:text-orange-500 transition-colors">Ремонт телефонів</Link></li>
                 <li><a href="#services" className="hover:text-orange-500 transition-colors">Ремонт планшетів</a></li>
                 <li><Link to="/laptop-cleaning" className="hover:text-orange-500 transition-colors">Чистка ноутбуків</Link></li>
+                <li><a href="#services" className="hover:text-orange-500 transition-colors">Чистка консолей</a></li>
+                <li><a href="#services" className="hover:text-orange-500 transition-colors">Збірка комп'ютерів</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold text-white mb-4">Інформація</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#prices" className="hover:text-orange-500 transition-colors">Прайс-лист</a></li>
+                <li><a href="#gallery" className="hover:text-orange-500 transition-colors">Галерея</a></li>
+                <li><a href="#testimonials" className="hover:text-orange-500 transition-colors">Відгуки</a></li>
+                <li><a href="#faq" className="hover:text-orange-500 transition-colors">FAQ</a></li>
               </ul>
             </div>
             <div>
@@ -600,7 +612,6 @@ const HomePage = () => {
                 <li><a href="tel:+380974178788" className="hover:text-orange-500 transition-colors">+38 097 417 8788</a></li>
                 <li><Link to="/contacts" className="hover:text-orange-500 transition-colors">м. Одеса</Link></li>
                 <li>Пн-Сб: 10:00 - 18:00</li>
-                <li><a href="https://www.instagram.com/cimm.od.ua/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:text-orange-400">@cimm.od.ua</a></li>
               </ul>
             </div>
           </div>
