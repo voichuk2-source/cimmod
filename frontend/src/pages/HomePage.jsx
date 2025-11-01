@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { mockServices, mockPrices, mockTestimonials, mockGallery, mockFAQ } from '../mock';
 import ThemeToggle from '../components/ThemeToggle';
+import HeroCarousel from '../components/HeroCarousel';
 
 const iconMap = {
   Laptop,
