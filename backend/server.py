@@ -72,10 +72,13 @@ async def get_status_checks():
 
 # Admin authentication
 SECRET_KEY = os.environ.get('ADMIN_SECRET', 'your-secret-key-change-in-production')
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
+ADMIN_USERNAME = 'admin'
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'simm11223344')
 security = HTTPBearer()
 
 def create_token(data: dict):
+    expire = datetime.utcnow() + timedelta(hours=24)
+    data.update({"exp": expire})
     return jwt.encode(data, SECRET_KEY, algorithm="HS256")
 
 def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -88,10 +91,10 @@ def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
 # Admin endpoints
 @api_router.post("/admin/login")
 async def admin_login(login: AdminLogin):
-    if login.password == ADMIN_PASSWORD:
-        token = create_token({"admin": True})
+    if login.username == ADMIN_USERNAME and login.password == ADMIN_PASSWORD:
+        token = create_token({"admin": True, "username": login.username})
         return {"token": token, "message": "Login successful"}
-    raise HTTPException(status_code=401, detail="Invalid password")
+    raise HTTPException(status_code=401, detail="Invalid credentials")
 
 @api_router.get("/admin/calculator-data")
 async def get_calculator_data(user = Depends(verify_token)):
