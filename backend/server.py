@@ -127,6 +127,67 @@ async def get_public_calculator_data(data_type: str):
         raise HTTPException(status_code=404, detail="Data not found")
     return data.get("data", {})
 
+# Prices endpoints
+@api_router.get("/prices", response_model=List[Dict[str, Any]])
+async def get_prices():
+    prices = await db.prices.find({}, {"_id": 0}).to_list(1000)
+    return prices
+
+@api_router.put("/admin/prices")
+async def update_prices(prices: List[PriceItem], user = Depends(verify_token)):
+    # Удаляем все старые цены
+    await db.prices.delete_many({})
+    # Вставляем новые
+    prices_dict = [price.dict() for price in prices]
+    if prices_dict:
+        await db.prices.insert_many(prices_dict)
+    return {"message": "Prices updated successfully"}
+
+# Services endpoints
+@api_router.get("/services", response_model=List[Dict[str, Any]])
+async def get_services():
+    services = await db.services.find({}, {"_id": 0}).to_list(1000)
+    return services
+
+@api_router.put("/admin/services")
+async def update_services(services: List[ServiceItem], user = Depends(verify_token)):
+    await db.services.delete_many({})
+    services_dict = [service.dict() for service in services]
+    if services_dict:
+        await db.services.insert_many(services_dict)
+    return {"message": "Services updated successfully"}
+
+# Social links endpoints
+@api_router.get("/social-links")
+async def get_social_links():
+    links = await db.social_links.find_one({})
+    if not links:
+        return {"instagram": "https://www.instagram.com/cimm.od.ua/", "telegram": "", "tiktok": ""}
+    return {"instagram": links.get("instagram", ""), "telegram": links.get("telegram", ""), "tiktok": links.get("tiktok", "")}
+
+@api_router.put("/admin/social-links")
+async def update_social_links(links: SocialLinks, user = Depends(verify_token)):
+    await db.social_links.delete_many({})
+    await db.social_links.insert_one(links.dict())
+    return {"message": "Social links updated successfully"}
+
+# Page content endpoints
+@api_router.get("/page-content/{page_name}")
+async def get_page_content(page_name: str):
+    content = await db.page_content.find_one({"page": page_name})
+    if not content:
+        return {"page": page_name, "content": {}}
+    return {"page": content.get("page"), "content": content.get("content", {})}
+
+@api_router.put("/admin/page-content")
+async def update_page_content(page_content: PageContent, user = Depends(verify_token)):
+    await db.page_content.update_one(
+        {"page": page_content.page},
+        {"$set": {"page": page_content.page, "content": page_content.content}},
+        upsert=True
+    )
+    return {"message": "Page content updated successfully"}
+
 # Include the router in the main app
 app.include_router(api_router)
 
