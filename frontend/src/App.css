@@ -33,8 +33,147 @@
     }
 }
 
-/* Futuristic Design System */
-.homepage {
+/* ========================================
+   LIGHT THEME (DEFAULT)
+   ======================================== */
+
+body.light {
+    background: #f5f7fa;
+    color: #1a1a1a;
+}
+
+body.light .homepage {
+    scroll-behavior: smooth;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf0 100%);
+    position: relative;
+}
+
+body.light .cyber-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 140, 0, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.light .neon-text {
+    color: #ff8c00;
+    text-shadow: 0 0 5px rgba(255, 140, 0, 0.2);
+}
+
+body.light .text-white {
+    color: #1a1a1a !important;
+}
+
+body.light .text-gray-300,
+body.light .text-gray-400 {
+    color: #4a5568 !important;
+}
+
+body.light .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 140, 0, 0.15);
+    box-shadow: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+body.light .glass-card:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 140, 0, 0.3);
+    box-shadow: 
+        0 12px 40px 0 rgba(255, 140, 0, 0.15),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+body.light .cta-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 140, 0, 0.15);
+}
+
+body.light .cta-card:hover {
+    border-color: rgba(255, 140, 0, 0.25);
+}
+
+body.light .dark-section {
+    background: #ffffff;
+}
+
+body.light .grid-bg {
+    background-image: 
+        linear-gradient(rgba(255, 140, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 140, 0, 0.03) 1px, transparent 1px);
+    background-color: #f8f9fb;
+}
+
+body.light .cyber-footer {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+    border-top: 1px solid rgba(255, 140, 0, 0.15);
+}
+
+body.light .hero-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf0 50%, #f5f7fa 100%);
+}
+
+body.light input,
+body.light textarea,
+body.light select {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    border-color: rgba(255, 140, 0, 0.2) !important;
+}
+
+body.light input::placeholder,
+body.light textarea::placeholder {
+    color: rgba(74, 85, 104, 0.5) !important;
+}
+
+body.light .testimonial-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 140, 0, 0.1);
+}
+
+body.light .price-item {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+body.light .price-item:hover {
+    background: rgba(255, 140, 0, 0.05);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    background: rgba(255, 140, 0, 0.1);
+    color: #ff8c00;
+    border: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 140, 0, 0.2);
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
+}
+
+body.light .theme-toggle-btn {
+    background: rgba(255, 140, 0, 0.1);
+    color: #ff8c00;
+}
+
+body.light .theme-toggle-btn:hover {
+    background: rgba(255, 140, 0, 0.15);
+}
+
+/* ========================================
+   DARK THEME
+   ======================================== */
+
+body.dark {
+    background: #0a0a0f;
+    color: #ffffff;
+}
+
+/* Futuristic Design System - DARK THEME */
+body.dark .homepage {
     scroll-behavior: smooth;
     background: #0a0a0f;
     position: relative;
