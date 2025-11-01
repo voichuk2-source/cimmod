@@ -164,20 +164,11 @@ const LaptopsPage = () => {
           </div>
 
           {/* Services Info */}
-          <div className="mb-16">
+          <div className="mb-16" id="services">
             <h2 className="text-3xl font-bold text-white mb-8 text-center">Наші <span className="neon-text">послуги</span></h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {laptopServices.map((service, index) => {
                 const IconComponent = service.icon;
-                // Определяем ссылку для каждой услуги
-                const getServiceLink = (index) => {
-                  if (index === 0) return '/laptops/screen-repair'; // Заміна екрану
-                  if (index === 1) return '/laptops/hdd-repair'; // Заміна HDD/SSD
-                  if (index === 3) return '/laptop-cleaning'; // Чистка
-                  return '#services'; // Остальные пока на эту же страницу
-                };
-                
-                const isClickable = true; // Все карточки кликабельны
                 
                 const CardContent = () => (
                   <>
@@ -206,7 +197,7 @@ const LaptopsPage = () => {
                 return (
                   <Link 
                     key={index}
-                    to={getServiceLink(index)}
+                    to={service.link}
                     className="glass-card p-6 hover:scale-105 transition-transform duration-300 block group cursor-pointer"
                   >
                     <CardContent />
