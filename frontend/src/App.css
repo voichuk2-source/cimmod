@@ -354,6 +354,15 @@ body.dark .theme-toggle-btn {
    COMMON STYLES (Both Themes)
    ======================================== */
 
+/* Hero Carousel Styles */
+.hero-carousel {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+body.light .hero-carousel {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
 /* Smooth scroll */
 html {
     scroll-behavior: smooth;
