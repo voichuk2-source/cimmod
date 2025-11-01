@@ -130,13 +130,8 @@ const HomePage = () => {
                 <span className="font-medium">Пн-Сб: 10:00 - 18:00</span>
               </div>
             </div>
-            <div className="relative floating">
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-orange-600/20 blur-3xl rounded-full"></div>
-              <img 
-                src="https://customer-assets.emergentagent.com/job_gadget-fix-center/artifacts/50glehzf_IMG_0941.jpeg" 
-                alt="CIMM Computers" 
-                className="relative rounded-2xl shadow-2xl border border-orange-500/30"
-              />
+            <div className="relative">
+              <HeroCarousel />
             </div>
           </div>
         </div>
