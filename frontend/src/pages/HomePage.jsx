@@ -80,9 +80,12 @@ const HomePage = () => {
             <a href="#testimonials" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Відгуки</a>
             <Link to="/contacts" className="text-gray-300 hover:text-orange-500 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]">Контакти</Link>
           </nav>
-          <a href="tel:+380974178788" className="neon-text font-semibold hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)] transition-all duration-300">
-            +38 097 417 8788
-          </a>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <a href="tel:+380974178788" className="neon-text font-semibold hover:drop-shadow-[0_0_15px_rgba(255,140,0,0.8)] transition-all duration-300">
+              +38 097 417 8788
+            </a>
+          </div>
         </div>
       </header>
 
