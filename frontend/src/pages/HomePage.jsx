@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import { mockServices, mockPrices, mockTestimonials, mockGallery, mockFAQ } from '../mock';
 import ThemeToggle from '../components/ThemeToggle';
 import HeroCarousel from '../components/HeroCarousel';
+import SocialLinks from '../components/SocialLinks';
 
 const iconMap = {
   Laptop,
