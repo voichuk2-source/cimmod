@@ -179,14 +179,14 @@ body.dark .homepage {
     position: relative;
 }
 
-/* Animated Background */
-.hero-section {
+/* Animated Background - DARK */
+body.dark .hero-section {
     position: relative;
     background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
     overflow: hidden;
 }
 
-.hero-section::before {
+body.dark .hero-section::before {
     content: '';
     position: absolute;
     top: 0;
@@ -204,8 +204,8 @@ body.dark .homepage {
     50% { opacity: 1; }
 }
 
-/* Glass-morphism Cards */
-.glass-card {
+/* Glass-morphism Cards - DARK */
+body.dark .glass-card {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 140, 0, 0.2);
@@ -216,7 +216,7 @@ body.dark .homepage {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card:hover {
+body.dark .glass-card:hover {
     background: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 140, 0, 0.5);
     box-shadow: 
@@ -225,8 +225,8 @@ body.dark .homepage {
     transform: translateY(-8px);
 }
 
-/* CTA Card without aggressive hover */
-.cta-card {
+/* CTA Card without aggressive hover - DARK */
+body.dark .cta-card {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 140, 0, 0.2);
@@ -236,15 +236,15 @@ body.dark .homepage {
         inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
-.cta-card:hover {
+body.dark .cta-card:hover {
     border-color: rgba(255, 140, 0, 0.3);
     box-shadow: 
         0 8px 32px 0 rgba(255, 140, 0, 0.1),
         inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Neon Glow Effects */
-.neon-text {
+/* Neon Glow Effects - DARK */
+body.dark .neon-text {
     color: #ff8c00;
     text-shadow: 
         0 0 10px rgba(255, 140, 0, 0.5),
@@ -252,11 +252,102 @@ body.dark .homepage {
         0 0 30px rgba(255, 140, 0, 0.2);
 }
 
-.neon-border {
+body.dark .neon-border {
     border: 2px solid #ff8c00;
     box-shadow: 
         0 0 10px rgba(255, 140, 0, 0.5),
         inset 0 0 10px rgba(255, 140, 0, 0.1);
+}
+
+/* Cyber Header - DARK */
+body.dark .cyber-header {
+    background: rgba(10, 10, 15, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Section Backgrounds - DARK */
+body.dark .dark-section {
+    background: #0a0a0f;
+    position: relative;
+}
+
+body.dark .dark-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(255, 140, 0, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Grid Background - DARK */
+body.dark .grid-bg {
+    background-image: 
+        linear-gradient(rgba(255, 140, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 140, 0, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+/* Price Item - DARK */
+body.dark .price-item {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+body.dark .price-item:hover {
+    background: rgba(255, 140, 0, 0.05);
+    border-left-color: #ff8c00;
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.1);
+}
+
+/* Input Fields - DARK */
+body.dark input,
+body.dark textarea,
+body.dark select {
+    color: #ffffff !important;
+    background-color: #111827 !important;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: rgba(156, 163, 175, 0.6) !important;
+    opacity: 1;
+}
+
+/* Testimonial Cards - DARK */
+body.dark .testimonial-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 140, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+body.dark .testimonial-card:hover {
+    border-color: rgba(255, 140, 0, 0.3);
+    box-shadow: 0 8px 30px rgba(255, 140, 0, 0.15);
+}
+
+/* Footer - DARK */
+body.dark .cyber-footer {
+    background: linear-gradient(180deg, #0a0a0f 0%, #000000 100%);
+    border-top: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+body.dark .theme-toggle-btn {
+    background: rgba(255, 140, 0, 0.1);
+    color: #ff8c00;
 }
 
 /* Futuristic Buttons */
