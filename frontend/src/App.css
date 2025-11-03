@@ -179,7 +179,8 @@ body.light a:hover {
     color: #ff8c00;
 }
 
-/* Calculator select fields - WHITE TEXT in both themes */
+/* Calculator select fields - adaptive for both themes */
+/* Dark theme - white text on dark background */
 button.calculator-select {
     color: #ffffff !important;
     background: rgba(255, 255, 255, 0.05) !important;
@@ -196,20 +197,21 @@ button.calculator-select > span:first-child {
     color: rgba(255, 255, 255, 0.7) !important;
 }
 
-/* Keep white text in light theme too */
+/* Light theme - DARK text on WHITE background */
 body.light button.calculator-select {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.05) !important;
+    color: #1a1a1a !important;
+    background: #ffffff !important;
+    border: 2px solid rgba(255, 140, 0, 0.5) !important;
 }
 
 body.light button.calculator-select > span,
 body.light button.calculator-select span[data-radix-select-value-text] {
-    color: #ffffff !important;
+    color: #1a1a1a !important;
 }
 
 body.light button.calculator-select [data-placeholder],
 body.light button.calculator-select > span:first-child {
-    color: rgba(255, 255, 255, 0.7) !important;
+    color: #4a5568 !important;
 }
 
 /* Calculator select dropdowns - WHITE TEXT ALWAYS for readability */
