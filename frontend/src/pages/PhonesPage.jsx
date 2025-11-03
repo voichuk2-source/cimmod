@@ -215,9 +215,9 @@ const PhonesPage = () => {
                     <SelectTrigger className="calc-select bg-white/5 border-orange-500/30 disabled:opacity-50">
                       <SelectValue placeholder="Оберіть тип поломки" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-900 border-orange-500/30">
+                    <SelectContent className="calc-dropdown">
                       {repairs.map((repair) => (
-                        <SelectItem key={repair} value={repair} className="text-white hover:bg-orange-500/20">
+                        <SelectItem key={repair} value={repair} className="calc-dropdown-item">
                           {repair}
                         </SelectItem>
                       ))}
