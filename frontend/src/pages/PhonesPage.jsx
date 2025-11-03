@@ -189,7 +189,7 @@ const PhonesPage = () => {
                     }}
                     disabled={!selectedBrand}
                   >
-                    <SelectTrigger className="calculator-select border-orange-500/30 disabled:opacity-50" style={{ color: '#ffffff', backgroundColor: 'rgba(45, 55, 72, 0.6)' }}>
+                    <SelectTrigger className="calculator-select border-orange-500/30 disabled:opacity-50">
                       <SelectValue placeholder="Оберіть модель" />
                     </SelectTrigger>
                     <SelectContent className="bg-gray-900 border-orange-500/30 max-h-[300px]">
