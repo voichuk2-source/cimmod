@@ -511,6 +511,48 @@ const AdminPage = () => {
             </div>
           )}
 
+          {/* Calculator Tab */}
+          {activeTab === 'calculator' && (
+            <div className="space-y-6">
+              <h2 className="text-2xl font-bold text-white">Управление данными калькулятора</h2>
+              
+              <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                <h3 className="text-lg font-semibold text-white mb-3">Калькулятор ремонта телефонов</h3>
+                <p className="text-gray-400 text-sm mb-4">
+                  Для управления данными калькулятора телефонов, пожалуйста, отредактируйте файл <code className="bg-black/30 px-2 py-1 rounded">frontend/src/mock.js</code>
+                </p>
+                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                  <p className="text-yellow-300 text-sm">
+                    <strong>Структура данных для двойных цен:</strong><br/>
+                    • Для "Заміна екрану" и "Заміна батареї" используется формат: <code>{'{ original: 7500, copy: 3750 }'}</code><br/>
+                    • Для остальных услуг используется просто число: <code>2500</code><br/>
+                    • Цена "копии" обычно составляет 50% от оригинальной
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                <h3 className="text-lg font-semibold text-white mb-3">Калькулятор ремонта ноутбуков</h3>
+                <p className="text-gray-400 text-sm">
+                  Данные калькулятора ноутбуков также находятся в файле <code className="bg-black/30 px-2 py-1 rounded">frontend/src/mock.js</code>
+                </p>
+              </div>
+
+              <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                <h3 className="text-lg font-semibold text-white mb-3">Калькулятор чистки ноутбуков</h3>
+                <p className="text-gray-400 text-sm">
+                  Данные калькулятора чистки ноутбуков также находятся в файле <code className="bg-black/30 px-2 py-1 rounded">frontend/src/mock.js</code>
+                </p>
+              </div>
+
+              <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
+                <p className="text-blue-300 text-sm">
+                  <strong>💡 Совет:</strong> После редактирования файла mock.js, сохраните изменения и перезагрузите страницу. Изменения применятся автоматически.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Social Links Tab */}
           {activeTab === 'social' && (
             <div className="space-y-6">
