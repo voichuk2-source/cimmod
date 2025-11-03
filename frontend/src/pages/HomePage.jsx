@@ -99,11 +99,11 @@ const HomePage = () => {
         <div className="container mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight">
                 Професійний ремонт ноутбуків та телефонів в
                 <span className="neon-text"> Одесі</span>
               </h1>
-              <p className="text-xl text-gray-300">
+              <p className="text-base sm:text-lg md:text-xl text-gray-300">
                 Ноутбуки • Телефони • Планшети • Ігрові приставки
               </p>
               <div className="flex flex-wrap gap-4">
