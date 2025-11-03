@@ -1,0 +1,638 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
+
+const AdminPage = () => {
+  const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [activeTab, setActiveTab] = useState('login');
+  const [loading, setLoading] = useState(false);
+  
+  // Login state
+  const [credentials, setCredentials] = useState({
+    username: '',
+    password: ''
+  });
+
+  // Services state
+  const [services, setServices] = useState([]);
+  
+  // Prices state
+  const [prices, setPrices] = useState([]);
+  
+  // Social links state
+  const [socialLinks, setSocialLinks] = useState({
+    instagram: '',
+    telegram: '',
+    tiktok: ''
+  });
+
+  // Page content state
+  const [pageContent, setPageContent] = useState({
+    page: 'home',
+    content: {
+      heroTitle: '',
+      heroSubtitle: '',
+      aboutText: ''
+    }
+  });
+
+  // Calculator data state
+  const [calculatorData, setCalculatorData] = useState({
+    phone: null,
+    laptop: null,
+    laptop_cleaning: null
+  });
+
+  // Check authentication on mount
+  useEffect(() => {
+    const token = localStorage.getItem('adminToken');
+    if (token) {
+      setIsAuthenticated(true);
+      setActiveTab('services');
+      loadAllData(token);
+    }
+  }, []);
+
+  const loadAllData = async (token) => {
+    try {
+      // Load services
+      const servicesRes = await fetch(`${API_URL}/api/services`);
+      if (servicesRes.ok) {
+        const servicesData = await servicesRes.json();
+        setServices(servicesData);
+      }
+
+      // Load prices
+      const pricesRes = await fetch(`${API_URL}/api/prices`);
+      if (pricesRes.ok) {
+        const pricesData = await pricesRes.json();
+        setPrices(pricesData);
+      }
+
+      // Load social links
+      const socialRes = await fetch(`${API_URL}/api/social-links`);
+      if (socialRes.ok) {
+        const socialData = await socialRes.json();
+        setSocialLinks(socialData);
+      }
+
+      // Load calculator data
+      const calcRes = await fetch(`${API_URL}/api/admin/calculator-data`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      if (calcRes.ok) {
+        const calcData = await calcRes.json();
+        setCalculatorData(calcData);
+      }
+    } catch (error) {
+      console.error('Error loading data:', error);
+    }
+  };
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(credentials)
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem('adminToken', data.token);
+        setIsAuthenticated(true);
+        setActiveTab('services');
+        toast.success('Успешный вход!');
+        loadAllData(data.token);
+      } else {
+        toast.error('Неверные учетные данные');
+      }
+    } catch (error) {
+      toast.error('Ошибка входа');
+      console.error('Login error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminToken');
+    setIsAuthenticated(false);
+    setActiveTab('login');
+    toast.success('Вы вышли из системы');
+  };
+
+  const handleUpdateServices = async () => {
+    setLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/services`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(services)
+      });
+
+      if (response.ok) {
+        toast.success('Услуги обновлены!');
+      } else {
+        toast.error('Ошибка обновления услуг');
+      }
+    } catch (error) {
+      toast.error('Ошибка обновления услуг');
+      console.error('Error updating services:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUpdatePrices = async () => {
+    setLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/prices`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(prices)
+      });
+
+      if (response.ok) {
+        toast.success('Цены обновлены!');
+      } else {
+        toast.error('Ошибка обновления цен');
+      }
+    } catch (error) {
+      toast.error('Ошибка обновления цен');
+      console.error('Error updating prices:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUpdateSocialLinks = async () => {
+    setLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/social-links`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(socialLinks)
+      });
+
+      if (response.ok) {
+        toast.success('Социальные ссылки обновлены!');
+      } else {
+        toast.error('Ошибка обновления ссылок');
+      }
+    } catch (error) {
+      toast.error('Ошибка обновления ссылок');
+      console.error('Error updating social links:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUpdatePageContent = async () => {
+    setLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/page-content`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(pageContent)
+      });
+
+      if (response.ok) {
+        toast.success('Контент страницы обновлен!');
+      } else {
+        toast.error('Ошибка обновления контента');
+      }
+    } catch (error) {
+      toast.error('Ошибка обновления контента');
+      console.error('Error updating page content:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const addService = () => {
+    const newId = services.length > 0 ? Math.max(...services.map(s => s.id)) + 1 : 1;
+    setServices([...services, {
+      id: newId,
+      icon: '🔧',
+      title: 'Новая услуга',
+      description: 'Описание услуги',
+      features: ['Особенность 1', 'Особенность 2']
+    }]);
+  };
+
+  const updateService = (index, field, value) => {
+    const updated = [...services];
+    updated[index][field] = value;
+    setServices(updated);
+  };
+
+  const deleteService = (index) => {
+    const updated = services.filter((_, i) => i !== index);
+    setServices(updated);
+  };
+
+  const addPrice = () => {
+    const newId = prices.length > 0 ? Math.max(...prices.map(p => p.id)) + 1 : 1;
+    setPrices([...prices, {
+      id: newId,
+      service: 'Новая услуга',
+      price: '0 грн'
+    }]);
+  };
+
+  const updatePrice = (index, field, value) => {
+    const updated = [...prices];
+    updated[index][field] = value;
+    setPrices(updated);
+  };
+
+  const deletePrice = (index) => {
+    const updated = prices.filter((_, i) => i !== index);
+    setPrices(updated);
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center p-4">
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 w-full max-w-md border border-white/20">
+          <h1 className="text-3xl font-bold text-white mb-6 text-center">
+            Админ панель CIMM
+          </h1>
+          
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-200 mb-2">
+                Логин
+              </label>
+              <input
+                type="text"
+                value={credentials.username}
+                onChange={(e) => setCredentials({...credentials, username: e.target.value})}
+                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                placeholder="Введите логин"
+                required
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-200 mb-2">
+                Пароль
+              </label>
+              <input
+                type="password"
+                value={credentials.password}
+                onChange={(e) => setCredentials({...credentials, password: e.target.value})}
+                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                placeholder="Введите пароль"
+                required
+              />
+            </div>
+            
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+            >
+              {loading ? 'Вход...' : 'Войти'}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-4">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 mb-6 border border-white/20">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-3xl font-bold text-white">Панель управления CIMM</h1>
+              <p className="text-gray-300 mt-1">Управление контентом сайта</p>
+            </div>
+            <div className="flex gap-4">
+              <button
+                onClick={() => navigate('/')}
+                className="px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-all"
+              >
+                На сайт
+              </button>
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all"
+              >
+                Выйти
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 mb-6">
+          <div className="flex gap-2 p-2 overflow-x-auto">
+            {['services', 'prices', 'social', 'content'].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-6 py-3 rounded-lg font-medium transition-all whitespace-nowrap ${
+                  activeTab === tab
+                    ? 'bg-orange-500 text-white'
+                    : 'text-gray-300 hover:bg-white/10'
+                }`}
+              >
+                {tab === 'services' && 'Услуги'}
+                {tab === 'prices' && 'Цены'}
+                {tab === 'social' && 'Соц. сети'}
+                {tab === 'content' && 'Контент'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
+          {/* Services Tab */}
+          {activeTab === 'services' && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-white">Управление услугами</h2>
+                <button
+                  onClick={addService}
+                  className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all"
+                >
+                  + Добавить услугу
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {services.map((service, index) => (
+                  <div key={service.id} className="bg-white/5 p-4 rounded-lg border border-white/10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Иконка</label>
+                        <input
+                          type="text"
+                          value={service.icon}
+                          onChange={(e) => updateService(index, 'icon', e.target.value)}
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Название</label>
+                        <input
+                          type="text"
+                          value={service.title}
+                          onChange={(e) => updateService(index, 'title', e.target.value)}
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-gray-200 mb-2">Описание</label>
+                      <textarea
+                        value={service.description}
+                        onChange={(e) => updateService(index, 'description', e.target.value)}
+                        className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        rows="3"
+                      />
+                    </div>
+                    <div className="flex justify-end">
+                      <button
+                        onClick={() => deleteService(index)}
+                        className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all"
+                      >
+                        Удалить
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={handleUpdateServices}
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+              >
+                {loading ? 'Сохранение...' : 'Сохранить услуги'}
+              </button>
+            </div>
+          )}
+
+          {/* Prices Tab */}
+          {activeTab === 'prices' && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-white">Управление ценами</h2>
+                <button
+                  onClick={addPrice}
+                  className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all"
+                >
+                  + Добавить цену
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {prices.map((price, index) => (
+                  <div key={price.id} className="bg-white/5 p-4 rounded-lg border border-white/10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Услуга</label>
+                        <input
+                          type="text"
+                          value={price.service}
+                          onChange={(e) => updatePrice(index, 'service', e.target.value)}
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        <div className="flex-1">
+                          <label className="block text-sm font-medium text-gray-200 mb-2">Цена</label>
+                          <input
+                            type="text"
+                            value={price.price}
+                            onChange={(e) => updatePrice(index, 'price', e.target.value)}
+                            className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                          />
+                        </div>
+                        <div className="flex items-end">
+                          <button
+                            onClick={() => deletePrice(index)}
+                            className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all"
+                          >
+                            Удалить
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={handleUpdatePrices}
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+              >
+                {loading ? 'Сохранение...' : 'Сохранить цены'}
+              </button>
+            </div>
+          )}
+
+          {/* Social Links Tab */}
+          {activeTab === 'social' && (
+            <div className="space-y-6">
+              <h2 className="text-2xl font-bold text-white">Социальные сети</h2>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">Instagram</label>
+                  <input
+                    type="text"
+                    value={socialLinks.instagram}
+                    onChange={(e) => setSocialLinks({...socialLinks, instagram: e.target.value})}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                    placeholder="https://www.instagram.com/..."
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">Telegram</label>
+                  <input
+                    type="text"
+                    value={socialLinks.telegram}
+                    onChange={(e) => setSocialLinks({...socialLinks, telegram: e.target.value})}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                    placeholder="https://t.me/..."
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">TikTok</label>
+                  <input
+                    type="text"
+                    value={socialLinks.tiktok}
+                    onChange={(e) => setSocialLinks({...socialLinks, tiktok: e.target.value})}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                    placeholder="https://www.tiktok.com/@..."
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={handleUpdateSocialLinks}
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+              >
+                {loading ? 'Сохранение...' : 'Сохранить ссылки'}
+              </button>
+            </div>
+          )}
+
+          {/* Content Tab */}
+          {activeTab === 'content' && (
+            <div className="space-y-6">
+              <h2 className="text-2xl font-bold text-white">Контент страниц</h2>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">Страница</label>
+                  <select
+                    value={pageContent.page}
+                    onChange={(e) => setPageContent({...pageContent, page: e.target.value})}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                  >
+                    <option value="home">Главная</option>
+                    <option value="phones">Телефоны</option>
+                    <option value="laptops">Ноутбуки</option>
+                    <option value="contacts">Контакты</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">Заголовок Hero</label>
+                  <input
+                    type="text"
+                    value={pageContent.content.heroTitle || ''}
+                    onChange={(e) => setPageContent({
+                      ...pageContent,
+                      content: {...pageContent.content, heroTitle: e.target.value}
+                    })}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">Подзаголовок</label>
+                  <input
+                    type="text"
+                    value={pageContent.content.heroSubtitle || ''}
+                    onChange={(e) => setPageContent({
+                      ...pageContent,
+                      content: {...pageContent.content, heroSubtitle: e.target.value}
+                    })}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-200 mb-2">Текст "О нас"</label>
+                  <textarea
+                    value={pageContent.content.aboutText || ''}
+                    onChange={(e) => setPageContent({
+                      ...pageContent,
+                      content: {...pageContent.content, aboutText: e.target.value}
+                    })}
+                    className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                    rows="5"
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={handleUpdatePageContent}
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+              >
+                {loading ? 'Сохранение...' : 'Сохранить контент'}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdminPage;
