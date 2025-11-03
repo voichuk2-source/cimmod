@@ -57,13 +57,16 @@ const HomePage = () => {
     <div className="homepage">
       <Helmet>
         <title>CIMM Computers - Ремонт ноутбуків та телефонів в Одесі | Безкоштовна діагностика</title>
-        <meta name="description" content="Професійний ремонт ноутбуків, телефонів, планшетів та ігрових приставок в Одесі. Безкоштовна діагностика, гарантія якості, швидкий ремонт. ☎ +38 097 417 8788" />
-        <meta name="keywords" content="ремонт ноутбуків одеса, ремонт телефонів одеса, ремонт iphone, ремонт macbook, ремонт samsung, чистка ноутбуків, cimm одеса" />
+        <meta name="description" content="Професійний ремонт ноутбуків, телефонів, планшетів в Одесі. Чистка ноутбуків, прискорення ноутбука, збірка комп'ютерів, обслуговування консолей, ремонт зарядних станцій. Безкоштовна діагностика. ☎ +38 097 417 8788" />
+        <meta name="keywords" content="ремонт ноутбуків Одеса, ремонт телефонів Одеса, чистка ноутбуків Одеса, прискорення ноутбука Одеса, збірка комп'ютерів Одеса, обслуговування ігрових приставок і консолей Одеса, ремонт зарядних станцій Одеса, ремонт iphone, ремонт macbook, ремонт samsung, cimm одеса" />
         <meta property="og:title" content="CIMM Computers - Ремонт техніки в Одесі" />
-        <meta property="og:description" content="Професійний ремонт ноутбуків та телефонів. Безкоштовна діагностика. Гарантія якості." />
+        <meta property="og:description" content="Професійний ремонт ноутбуків та телефонів. Чистка, прискорення, збірка ПК, обслуговування консолей. Безкоштовна діагностика. Гарантія якості." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://cimm.od.ua" />
         <meta property="og:image" content="https://customer-assets.emergentagent.com/job_gadget-fix-center/artifacts/50glehzf_IMG_0941.jpeg" />
+        <meta name="geo.region" content="UA-65" />
+        <meta name="geo.placename" content="Одеса" />
+        <meta name="geo.position" content="46.482526;30.712481" />
         <link rel="canonical" href="https://cimm.od.ua" />
       </Helmet>
       {/* Header */}
