@@ -179,7 +179,8 @@ body.light a:hover {
     color: #ff8c00;
 }
 
-/* Calculator select fields - white text always */
+/* Calculator select fields - adaptive text color */
+/* Dark theme - white text */
 .calculator-select,
 .calculator-select > span,
 .calculator-select [data-placeholder],
@@ -187,35 +188,22 @@ body.light a:hover {
     color: #ffffff !important;
 }
 
-/* Placeholder specifically */
 .calculator-select [data-placeholder],
 .calculator-select > span:first-child {
     color: rgba(255, 255, 255, 0.7) !important;
 }
 
+/* Light theme - DARK text for readability */
 body.light .calculator-select,
 body.light .calculator-select > span,
-body.light .calculator-select [data-placeholder],
 body.light .calculator-select span[data-radix-select-value-text] {
-    color: #ffffff !important;
-    background: rgba(45, 55, 72, 0.3) !important;
+    color: #1a1a1a !important;
+    background: rgba(255, 255, 255, 0.8) !important;
 }
 
 body.light .calculator-select [data-placeholder],
 body.light .calculator-select > span:first-child {
-    color: rgba(255, 255, 255, 0.9) !important;
-}
-
-body.dark .calculator-select,
-body.dark .calculator-select > span,
-body.dark .calculator-select [data-placeholder],
-body.dark .calculator-select span[data-radix-select-value-text] {
-    color: #ffffff !important;
-}
-
-body.dark .calculator-select [data-placeholder],
-body.dark .calculator-select > span:first-child {
-    color: rgba(255, 255, 255, 0.7) !important;
+    color: #4a5568 !important;
 }
 
 /* Calculator select dropdowns - WHITE TEXT ALWAYS for readability */
