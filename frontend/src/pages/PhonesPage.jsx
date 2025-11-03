@@ -150,60 +150,7 @@ const PhonesPage = () => {
             </p>
           </div>
 
-          {/* Repair Services Info */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">Наші <span className="neon-text">послуги</span></h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {repairServices.map((service, index) => {
-                const IconComponent = service.icon;
-                // Определяем ссылку для каждой услуги
-                const getServiceLink = (index) => {
-                  if (index === 0) return '/phones/screen-repair'; // Заміна екрану
-                  if (index === 1) return '/phones/battery-repair'; // Заміна батареї
-                  return '#calculator'; // Остальные ведут к калькулятору
-                };
-                
-                const isClickable = true; // Все карточки кликабельны
-                
-                const CardContent = () => (
-                  <>
-                    <div className="w-14 h-14 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4">
-                      <IconComponent className="w-7 h-7 text-orange-500 icon-glow" />
-                    </div>
-                    <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
-                    <p className="text-gray-400 mb-4">{service.description}</p>
-                    <ul className="space-y-2 mb-4">
-                      {service.details.map((detail, idx) => (
-                        <li key={idx} className="text-sm text-gray-300 flex items-start gap-2">
-                          <span className="text-orange-500 mt-1">•</span>
-                          <span>{detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="text-orange-500 font-bold">{service.price}</div>
-                    {(
-                      <div className="mt-4 flex items-center gap-2 text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span className="text-sm font-semibold">Детальніше</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </div>
-                    )}
-                  </>
-                );
-                
-                return (
-                  <Link 
-                    key={index}
-                    to={getServiceLink(index)}
-                    className="glass-card p-6 hover:scale-105 transition-transform duration-300 block group cursor-pointer"
-                  >
-                    <CardContent />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Calculator Section */}
+          {/* Calculator Section - Moved to top */}
           <div className="mb-16" id="calculator">
             <h2 className="text-3xl font-bold text-white mb-8 text-center">
               <span className="neon-text">Калькулятор</span> вартості ремонту
