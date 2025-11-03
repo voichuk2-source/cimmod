@@ -179,6 +179,32 @@ body.light a:hover {
     color: #ff8c00;
 }
 
+/* Calculator select fields - white text always */
+.calculator-select {
+    color: #ffffff !important;
+}
+
+.calculator-select [data-placeholder] {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.light .calculator-select {
+    color: #ffffff !important;
+    background: rgba(45, 55, 72, 0.3) !important;
+}
+
+body.light .calculator-select [data-placeholder] {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+body.dark .calculator-select {
+    color: #ffffff !important;
+}
+
+body.dark .calculator-select [data-placeholder] {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
 /* Calculator select dropdowns - WHITE TEXT ALWAYS for readability */
 [data-radix-select-content] {
     background: #1a1a2e !important;
