@@ -202,6 +202,22 @@ body.light .glass-card .text-gray-300 {
         0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
+/* Mobile specific adjustments for carousel */
+@media (max-width: 768px) {
+    .hero-carousel h2 {
+        font-size: 1.875rem !important; /* 30px */
+        line-height: 1.2 !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
+    }
+    
+    .hero-carousel p {
+        font-size: 0.875rem !important; /* 14px */
+        line-height: 1.4 !important;
+    }
+}
+
 body.light .hero-carousel h2,
 body.light .hero-carousel p,
 body.light .hero-carousel .text-white,
