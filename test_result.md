@@ -113,6 +113,18 @@ user_problem_statement: |
   - FAQ секция
   - Функциональные ссылки в footer
 
+  - task: "Phone repair calculator dual pricing"
+    implemented: true
+    working: true
+    file: "src/pages/PhonesPage.jsx, src/components/PhoneRepairCalculator.jsx, src/mock.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Dual pricing implemented for phone calculator. Screen replacement and battery replacement now show two prices: original and copy (50% of original). Updated mock.js data structure for Apple, Samsung, Xiaomi, Huawei. Calculator displays two prices side-by-side when applicable."
+
 frontend:
   - task: "HomePage with hero, services, prices, gallery, testimonials"
     implemented: true
