@@ -120,12 +120,12 @@ const HomePage = () => {
                   <span className="text-gray-300">Швидкий ремонт</span>
                 </div>
               </div>
-              <div className="flex gap-4 pt-4">
-                <Button onClick={scrollToBooking} size="lg" className="futuristic-btn bg-orange-500 hover:bg-orange-600 text-white border-0">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+                <Button onClick={scrollToBooking} size="lg" className="futuristic-btn bg-orange-500 hover:bg-orange-600 text-white border-0 w-full sm:w-auto">
                   <Zap className="w-5 h-5 mr-2" />
                   Записатися на ремонт
                 </Button>
-                <Button variant="outline" size="lg" className="neon-border border-orange-500 text-orange-500 hover:bg-orange-500/10 bg-transparent">
+                <Button variant="outline" size="lg" className="neon-border border-orange-500 text-orange-500 hover:bg-orange-500/10 bg-transparent w-full sm:w-auto">
                   <a href="tel:+380974178788">Зателефонувати</a>
                 </Button>
               </div>
