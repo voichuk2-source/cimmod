@@ -122,10 +122,10 @@ const HeroCarousel = () => {
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Navigation Arrows - hidden on mobile, visible on tablet+ */}
       <button
         onClick={goToPrevious}
-        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
+        className="hidden md:flex absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 text-white" />
@@ -133,7 +133,7 @@ const HeroCarousel = () => {
 
       <button
         onClick={goToNext}
-        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
+        className="hidden md:flex absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
         aria-label="Next slide"
       >
         <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-white" />
