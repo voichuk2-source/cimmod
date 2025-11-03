@@ -163,20 +163,9 @@ const LaptopsPage = () => {
             </p>
           </div>
 
-          {/* Calculator - moved to top */}
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">
-              <span className="neon-text">Калькулятор</span> вартості ремонту
-            </h2>
-
-            <div className="glass-card p-8">
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              {/* Brand Selection */}
-              <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
-                  Виробник
-                </label>
-                <Select value={selectedBrand} onValueChange={(value) => {
+          {/* Services Info */}
+          <div className="mb-16" id="services">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">Наші <span className="neon-text">послуги</span></h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {laptopServices.map((service, index) => {
                 const IconComponent = service.icon;
