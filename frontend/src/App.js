@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import PhonesPage from "./pages/PhonesPage";
 import LaptopsPage from "./pages/LaptopsPage";
 import LaptopCleaningPage from "./pages/LaptopCleaningPage";
+import ConsoleCleaningPage from "./pages/ConsoleCleaningPage";
 import AdminPage from "./pages/AdminPage";
 import ContactsPage from "./pages/ContactsPage";
 import LaptopScreenRepairPage from "./pages/services/LaptopScreenRepairPage";
