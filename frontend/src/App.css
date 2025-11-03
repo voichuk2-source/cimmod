@@ -181,29 +181,46 @@ body.light a:hover {
 
 /* Calculator select dropdowns - theme adaptive */
 .select-dropdown {
-    background: #1a1a2e;
-    border: 1px solid rgba(255, 140, 0, 0.3);
+    background: #1a1a2e !important;
+    border: 1px solid rgba(255, 140, 0, 0.3) !important;
 }
 
 .select-item {
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .select-item:hover {
-    background: rgba(255, 140, 0, 0.2);
+    background: rgba(255, 140, 0, 0.2) !important;
 }
 
 body.light .select-dropdown {
-    background: #ffffff;
-    border: 1px solid rgba(255, 140, 0, 0.3);
+    background: #ffffff !important;
+    border: 1px solid rgba(255, 140, 0, 0.3) !important;
 }
 
 body.light .select-item {
-    color: #1a1a1a;
+    color: #1a1a1a !important;
 }
 
 body.light .select-item:hover {
-    background: rgba(255, 140, 0, 0.1);
+    background: rgba(255, 140, 0, 0.1) !important;
+}
+
+/* More specific selectors for shadcn select items */
+body.light [role="option"],
+body.light [data-radix-collection-item] {
+    color: #1a1a1a !important;
+    background: transparent !important;
+}
+
+body.light [role="option"]:hover,
+body.light [data-radix-collection-item]:hover {
+    background: rgba(255, 140, 0, 0.1) !important;
+}
+
+body.light [role="option"][data-state="checked"],
+body.light [data-radix-collection-item][data-state="checked"] {
+    background: rgba(255, 140, 0, 0.15) !important;
 }
 
 /* Card text in light theme */
