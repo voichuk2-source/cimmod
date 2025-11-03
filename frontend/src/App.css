@@ -179,38 +179,38 @@ body.light a:hover {
     color: #ff8c00;
 }
 
-/* Calculator select fields - adaptive text color */
+/* Calculator select fields - adaptive text color with highest specificity */
 /* Dark theme - white text on semi-transparent dark background */
-.calculator-select {
+button.calculator-select {
     color: #ffffff !important;
     background: rgba(255, 255, 255, 0.05) !important;
 }
 
-.calculator-select > span,
-.calculator-select [data-placeholder],
-.calculator-select span[data-radix-select-value-text] {
+button.calculator-select > span,
+button.calculator-select [data-placeholder],
+button.calculator-select span[data-radix-select-value-text] {
     color: #ffffff !important;
 }
 
-.calculator-select [data-placeholder],
-.calculator-select > span:first-child {
+button.calculator-select [data-placeholder],
+button.calculator-select > span:first-child {
     color: rgba(255, 255, 255, 0.7) !important;
 }
 
 /* Light theme - DARK text with WHITE background */
-body.light .calculator-select {
+body.light button.calculator-select {
     color: #1a1a1a !important;
     background: #ffffff !important;
     border: 1px solid rgba(255, 140, 0, 0.4) !important;
 }
 
-body.light .calculator-select > span,
-body.light .calculator-select span[data-radix-select-value-text] {
+body.light button.calculator-select > span,
+body.light button.calculator-select span[data-radix-select-value-text] {
     color: #1a1a1a !important;
 }
 
-body.light .calculator-select [data-placeholder],
-body.light .calculator-select > span:first-child {
+body.light button.calculator-select [data-placeholder],
+body.light button.calculator-select > span:first-child {
     color: #4a5568 !important;
 }
 
