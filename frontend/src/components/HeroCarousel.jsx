@@ -86,7 +86,7 @@ const HeroCarousel = () => {
   const IconComponent = currentItem.icon;
 
   return (
-    <div className="hero-carousel relative w-full h-[500px] md:h-[600px] overflow-hidden rounded-2xl border border-orange-500/20">
+    <div className="hero-carousel relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden rounded-2xl border border-orange-500/20">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0">
         <img 
@@ -98,26 +98,26 @@ const HeroCarousel = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center px-8 md:px-16">
-        <div className="max-w-2xl space-y-6">
-          <div className="w-20 h-20 bg-gradient-to-br from-orange-500/30 to-orange-600/30 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-orange-500/20">
-            <IconComponent className="w-10 h-10 text-orange-500 icon-glow" />
+      <div className="relative z-10 h-full flex items-center px-4 md:px-8 lg:px-16">
+        <div className="max-w-2xl space-y-4 md:space-y-6">
+          <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-500/30 to-orange-600/30 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-orange-500/20">
+            <IconComponent className="w-8 h-8 md:w-10 md:h-10 text-orange-500 icon-glow" />
           </div>
           
-          <h2 className="text-4xl md:text-6xl font-bold text-white">
+          <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white leading-tight">
             {currentItem.title}
           </h2>
           
-          <p className="text-xl text-gray-200">
+          <p className="text-base md:text-lg lg:text-xl text-gray-200">
             {currentItem.description}
           </p>
 
           <Link 
             to={currentItem.link}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,140,0,0.5)]"
+            className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,140,0,0.5)] text-sm md:text-base"
           >
             Дізнатися більше
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
           </Link>
         </div>
       </div>
@@ -125,29 +125,29 @@ const HeroCarousel = () => {
       {/* Navigation Arrows */}
       <button
         onClick={goToPrevious}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
+        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-6 h-6 text-white" />
+        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 text-white" />
       </button>
 
       <button
         onClick={goToNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
+        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 bg-black/50 hover:bg-orange-500/80 backdrop-blur-sm border border-orange-500/30 rounded-full transition-all duration-300"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-6 h-6 text-white" />
+        <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-white" />
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+      <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
         {carouselItems.map((_, index) => (
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
+            className={`w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-300 ${
               index === currentIndex
-                ? 'bg-orange-500 w-8'
+                ? 'bg-orange-500 w-6 md:w-8'
                 : 'bg-white/50 hover:bg-white/80'
             }`}
             aria-label={`Go to slide ${index + 1}`}
