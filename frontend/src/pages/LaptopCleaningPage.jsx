@@ -81,14 +81,14 @@ const LaptopCleaningPage = () => {
                   setSelectedModel('');
                   setCalculatedPrice(null);
                 }}>
-                  <SelectTrigger className="bg-gray-900 border-orange-500/30 text-white">
+                  <SelectTrigger className="calc-select bg-white/5 border-orange-500/30">
                     <SelectValue placeholder="Оберіть тип ноутбука" />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-900 border-orange-500/30">
-                    <SelectItem value="regular" className="text-white hover:bg-orange-500/20">
+                  <SelectContent className="calc-dropdown">
+                    <SelectItem value="regular" className="calc-dropdown-item">
                       Звичайний ноутбук
                     </SelectItem>
-                    <SelectItem value="gaming" className="text-white hover:bg-orange-500/20">
+                    <SelectItem value="gaming" className="calc-dropdown-item">
                       Ігровий ноутбук
                     </SelectItem>
                   </SelectContent>
