@@ -17,8 +17,8 @@ const PhoneRepairCalculator = () => {
 
   const handleCalculate = () => {
     if (selectedBrand && selectedModel && selectedRepair) {
-      const price = phoneRepairData[selectedBrand].repairs[selectedRepair][selectedModel];
-      setCalculatedPrice(price);
+      const priceData = phoneRepairData[selectedBrand].repairs[selectedRepair][selectedModel];
+      setCalculatedPrice(priceData);
     }
   };
 
