@@ -80,7 +80,7 @@ const PhoneRepairCalculator = () => {
                 }}
                 disabled={!selectedBrand}
               >
-                <SelectTrigger className="calculator-select border-orange-500/30 disabled:opacity-50">
+                <SelectTrigger className="calculator-select border-orange-500/30 disabled:opacity-50" style={{ color: '#ffffff' }}>
                   <SelectValue placeholder="Оберіть модель" />
                 </SelectTrigger>
                 <SelectContent className="select-dropdown max-h-[300px]">
