@@ -210,6 +210,42 @@ frontend:
         agent: "main"
         comment: "Footer updated with Link components for navigation to /laptops, /phones, /laptop-cleaning, /contacts pages"
 
+  - task: "Light/Dark Theme Toggle"
+    implemented: true
+    working: true
+    file: "src/context/ThemeContext.js, src/components/ThemeToggle.jsx, src/App.css"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Theme toggle implemented with light theme as default (grey/white with orange accents). ThemeContext provides global theme state."
+
+  - task: "Service Carousel (HeroCarousel)"
+    implemented: true
+    working: true
+    file: "src/components/HeroCarousel.jsx, src/pages/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Carousel component created to replace dynamic logo, showcasing all services with auto-rotation"
+
+  - task: "Social Media Links"
+    implemented: true
+    working: true
+    file: "src/components/SocialLinks.jsx, HomePage.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Social links component added with Instagram, TikTok, and Telegram icons, displayed in header and footer"
+
 backend:
   - task: "Backend API setup"
     implemented: true
