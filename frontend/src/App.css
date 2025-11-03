@@ -238,6 +238,35 @@ body.light button.calculator-select > span:first-child {
     color: #4a5568 !important;
 }
 
+/* Calculator dropdowns - adaptive styling */
+.calc-dropdown {
+    background: #1a1a2e !important;
+    border: 1px solid rgba(255, 140, 0, 0.3) !important;
+}
+
+.calc-dropdown-item {
+    color: #ffffff !important;
+}
+
+.calc-dropdown-item:hover {
+    background: rgba(255, 140, 0, 0.2) !important;
+}
+
+/* Light theme - white dropdown */
+body.light .calc-dropdown {
+    background: #ffffff !important;
+    border: 1px solid rgba(255, 140, 0, 0.5) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light .calc-dropdown-item {
+    color: #1a1a1a !important;
+}
+
+body.light .calc-dropdown-item:hover {
+    background: rgba(255, 140, 0, 0.1) !important;
+}
+
 /* Calculator select dropdowns - WHITE TEXT ALWAYS for readability */
 [data-radix-select-content] {
     background: #1a1a2e !important;
