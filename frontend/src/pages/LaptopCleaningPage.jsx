@@ -133,12 +133,12 @@ const LaptopCleaningPage = () => {
                       setCalculatedPrice(null);
                     }}
                   >
-                    <SelectTrigger className="bg-gray-900 border-orange-500/30 text-white">
+                    <SelectTrigger className="calc-select bg-white/5 border-orange-500/30">
                       <SelectValue placeholder="Оберіть модель" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-900 border-orange-500/30 max-h-[300px]">
+                    <SelectContent className="calc-dropdown max-h-[300px]">
                       {models.map((item) => (
-                        <SelectItem key={item.model} value={item.model} className="text-white hover:bg-orange-500/20">
+                        <SelectItem key={item.model} value={item.model} className="calc-dropdown-item">
                           {item.model}
                         </SelectItem>
                       ))}
