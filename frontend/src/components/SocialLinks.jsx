@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Instagram, MessageCircle } from 'lucide-react';
 
 // TikTok icon component (lucide doesn't have it)
@@ -13,45 +13,64 @@ const TikTokIcon = ({ className }) => (
   </svg>
 );
 
+const API_URL = process.env.REACT_APP_BACKEND_URL;
+
 const SocialLinks = ({ className = "", iconSize = "w-5 h-5" }) => {
-  // URL можна буде редагувати через admin панель
-  const socialMedia = {
+  const [socialMedia, setSocialMedia] = useState({
     instagram: 'https://www.instagram.com/cimm.od.ua/',
-    telegram: 'https://t.me/cimm_odesa',  // placeholder
-    tiktok: 'https://www.tiktok.com/@cimm.od.ua'  // placeholder
-  };
+    telegram: 'https://t.me/cimm_odesa',
+    tiktok: 'https://www.tiktok.com/@cimm.od.ua'
+  });
+
+  useEffect(() => {
+    // Fetch social links from API
+    fetch(`${API_URL}/api/social-links`)
+      .then(res => res.json())
+      .then(data => {
+        if (data) {
+          setSocialMedia(data);
+        }
+      })
+      .catch(err => console.error('Error loading social links:', err));
+  }, []);
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <a
-        href={socialMedia.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 hover:scale-110"
-        aria-label="Instagram"
-      >
-        <Instagram className={iconSize} />
-      </a>
+      {socialMedia.instagram && (
+        <a
+          href={socialMedia.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 hover:scale-110"
+          aria-label="Instagram"
+        >
+          <Instagram className={iconSize} />
+        </a>
+      )}
       
-      <a
-        href={socialMedia.telegram}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 hover:scale-110"
-        aria-label="Telegram"
-      >
-        <MessageCircle className={iconSize} />
-      </a>
+      {socialMedia.telegram && (
+        <a
+          href={socialMedia.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 hover:scale-110"
+          aria-label="Telegram"
+        >
+          <MessageCircle className={iconSize} />
+        </a>
+      )}
       
-      <a
-        href={socialMedia.tiktok}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 hover:scale-110"
-        aria-label="TikTok"
-      >
-        <TikTokIcon className={iconSize} />
-      </a>
+      {socialMedia.tiktok && (
+        <a
+          href={socialMedia.tiktok}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300 hover:scale-110"
+          aria-label="TikTok"
+        >
+          <TikTokIcon className={iconSize} />
+        </a>
+      )}
     </div>
   );
 };
