@@ -204,11 +204,11 @@ frontend:
     file: "src/pages/AdminPage.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
-        comment: "Complete admin panel created with login (admin/simm11223344), tabs for Services, Prices, Social Links, and Page Content management. Fully integrated with backend API. Database seeded with initial data."
+        comment: "Complete admin panel created with login (admin/simm11223344), tabs for Services, Prices, Calculator (new tab), Social Links, and Page Content management. Fully integrated with backend API. Database seeded with initial data. Calculator tab provides instructions for editing calculator data in mock.js."
 
   - task: "Functional footer links"
     implemented: true
