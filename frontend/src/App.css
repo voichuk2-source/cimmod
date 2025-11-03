@@ -179,7 +179,44 @@ body.light a:hover {
     color: #ff8c00;
 }
 
-/* Calculator select dropdowns - theme adaptive */
+/* Calculator select dropdowns - theme adaptive with high specificity */
+[data-radix-select-content] {
+    background: #1a1a2e !important;
+    border: 1px solid rgba(255, 140, 0, 0.3) !important;
+}
+
+[data-radix-collection-item],
+[data-radix-select-item] {
+    color: #ffffff !important;
+}
+
+[data-radix-collection-item]:hover,
+[data-radix-select-item]:hover {
+    background: rgba(255, 140, 0, 0.2) !important;
+}
+
+body.light [data-radix-select-content] {
+    background: #ffffff !important;
+    border: 1px solid rgba(255, 140, 0, 0.3) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.light [data-radix-collection-item],
+body.light [data-radix-select-item] {
+    color: #1a1a1a !important;
+    background: transparent !important;
+}
+
+body.light [data-radix-collection-item]:hover,
+body.light [data-radix-select-item]:hover {
+    background: rgba(255, 140, 0, 0.1) !important;
+}
+
+body.light [data-radix-collection-item][data-state="checked"],
+body.light [data-radix-select-item][data-state="checked"] {
+    background: rgba(255, 140, 0, 0.15) !important;
+}
+
 .select-dropdown {
     background: #1a1a2e !important;
     border: 1px solid rgba(255, 140, 0, 0.3) !important;
