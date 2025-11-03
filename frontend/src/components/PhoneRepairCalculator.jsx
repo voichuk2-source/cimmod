@@ -54,7 +54,7 @@ const PhoneRepairCalculator = () => {
                 setSelectedRepair('');
                 setCalculatedPrice(null);
               }}>
-                <SelectTrigger className="calculator-select bg-white/5 border-orange-500/30">
+                <SelectTrigger className="calculator-select border-orange-500/30">
                   <SelectValue placeholder="Оберіть виробника" />
                 </SelectTrigger>
                 <SelectContent className="select-dropdown">
