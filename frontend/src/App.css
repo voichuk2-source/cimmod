@@ -264,9 +264,9 @@ body.light button.calculator-select > span:first-child {
     color: #ffffff !important;
 }
 
-/* Light theme - also keep white text but with lighter background */
+/* Light theme - WHITE dropdown with DARK text */
 body.light [data-radix-select-content] {
-    background: #2d3748 !important;
+    background: #ffffff !important;
     border: 1px solid rgba(255, 140, 0, 0.5) !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
 }
@@ -274,21 +274,21 @@ body.light [data-radix-select-content] {
 body.light [data-radix-collection-item],
 body.light [data-radix-select-item],
 body.light [role="option"] {
-    color: #ffffff !important;
+    color: #1a1a1a !important;
     background: transparent !important;
 }
 
 body.light [data-radix-collection-item]:hover,
 body.light [data-radix-select-item]:hover,
 body.light [role="option"]:hover {
-    background: rgba(255, 140, 0, 0.2) !important;
-    color: #ffffff !important;
+    background: rgba(255, 140, 0, 0.1) !important;
+    color: #1a1a1a !important;
 }
 
 body.light [data-radix-collection-item][data-state="checked"],
 body.light [data-radix-select-item][data-state="checked"] {
-    background: rgba(255, 140, 0, 0.3) !important;
-    color: #ffffff !important;
+    background: rgba(255, 140, 0, 0.15) !important;
+    color: #1a1a1a !important;
 }
 
 .select-dropdown {
