@@ -271,12 +271,12 @@ const LaptopsPage = () => {
                   setSelectedRepair('');
                   setCalculatedPrice(null);
                 }}>
-                  <SelectTrigger className="bg-gray-900 border-orange-500/30 text-white">
+                  <SelectTrigger className="calc-select bg-white/5 border-orange-500/30">
                     <SelectValue placeholder="Оберіть виробника" />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-900 border-orange-500/30">
+                  <SelectContent className="calc-dropdown">
                     {brands.map((brand) => (
-                      <SelectItem key={brand} value={brand} className="text-white hover:bg-orange-500/20">
+                      <SelectItem key={brand} value={brand} className="calc-dropdown-item">
                         {brand}
                       </SelectItem>
                     ))}
