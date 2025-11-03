@@ -94,7 +94,7 @@ const HeroCarousel = () => {
           alt={currentItem.title}
           className="w-full h-full object-cover transition-all duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/40"></div>
       </div>
 
       {/* Content */}
