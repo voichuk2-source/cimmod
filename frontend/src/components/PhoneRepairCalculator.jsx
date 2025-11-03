@@ -144,13 +144,34 @@ const PhoneRepairCalculator = () => {
           {/* Price Display */}
           {calculatedPrice && (
             <div className="mt-8 p-6 bg-gradient-to-r from-orange-500/10 to-orange-600/10 rounded-xl border border-orange-500/30 animate-fade-in-up">
-              <div className="text-center">
-                <p className="text-gray-300 text-lg mb-2">Орієнтовна вартість ремонту:</p>
-                <p className="text-5xl font-bold neon-text">{calculatedPrice} грн</p>
-                <p className="text-gray-400 text-sm mt-4">
-                  * Точна вартість визначається після безкоштовної діагностики
-                </p>
-              </div>
+              {typeof calculatedPrice === 'object' && calculatedPrice.original ? (
+                // Display two prices (original and copy)
+                <div className="space-y-4">
+                  <p className="text-gray-300 text-lg text-center mb-4">Орієнтовна вартість ремонту:</p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="p-4 bg-white/5 rounded-lg border border-orange-500/30">
+                      <p className="text-gray-400 text-sm mb-2 text-center">Оригінальна деталь</p>
+                      <p className="text-4xl font-bold neon-text text-center">{calculatedPrice.original} грн</p>
+                    </div>
+                    <div className="p-4 bg-white/5 rounded-lg border border-orange-500/30">
+                      <p className="text-gray-400 text-sm mb-2 text-center">Копія (аналог)</p>
+                      <p className="text-4xl font-bold text-green-400 text-center">{calculatedPrice.copy} грн</p>
+                    </div>
+                  </div>
+                  <p className="text-gray-400 text-sm mt-4 text-center">
+                    * Точна вартість визначається після безкоштовної діагностики
+                  </p>
+                </div>
+              ) : (
+                // Display single price
+                <div className="text-center">
+                  <p className="text-gray-300 text-lg mb-2">Орієнтовна вартість ремонту:</p>
+                  <p className="text-5xl font-bold neon-text">{calculatedPrice} грн</p>
+                  <p className="text-gray-400 text-sm mt-4">
+                    * Точна вартість визначається після безкоштовної діагностики
+                  </p>
+                </div>
+              )}
             </div>
           )}
 
