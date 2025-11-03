@@ -30,6 +30,7 @@ function App() {
             <Route path="/laptops/screen-repair" element={<LaptopScreenRepairPage />} />
             <Route path="/laptops/hdd-repair" element={<LaptopHDDRepairPage />} />
             <Route path="/laptop-cleaning" element={<LaptopCleaningPage />} />
+            <Route path="/console-cleaning" element={<ConsoleCleaningPage />} />
             <Route path="/contacts" element={<ContactsPage />} />
             <Route path="/admin" element={<AdminPage />} />
           </Routes>
