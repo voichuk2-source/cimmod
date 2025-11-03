@@ -154,14 +154,14 @@ const HomePage = () => {
               // Визначаємо куди веде кожна послуга
               const getServiceLink = (id) => {
                 switch(id) {
-                  case 1: return '/laptops'; // Ремонт ноутбуків
-                  case 2: return '/laptop-cleaning'; // Чистка ноутбуків
-                  case 3: return '/phones'; // Ремонт телефонів
-                  case 4: return '/phones'; // Ремонт планшетів
-                  case 5: return '#services'; // Обслуговування консолей
-                  case 6: return '/laptops'; // Модернізація
+                  case 1: return '/laptops';
+                  case 2: return '/laptop-cleaning';
+                  case 3: return '/phones';
+                  case 4: return '/console-cleaning'; // Обслуговування консолей
+                  case 5: return '/console-cleaning'; // Обслуговування консолей
+                  case 6: return '#services'; // Оновлення
                   case 7: return '#services'; // Збірка ПК
-                  case 8: return '#services'; // Ремонт зарядних
+                  case 8: return '#services'; // Ремонт зарядних станцій
                   default: return '#services';
                 }
               };
