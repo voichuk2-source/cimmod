@@ -144,7 +144,7 @@ const PhoneRepairCalculator = () => {
           {/* Price Display */}
           {calculatedPrice && (
             <div className="mt-8 p-6 bg-gradient-to-r from-orange-500/10 to-orange-600/10 rounded-xl border border-orange-500/30 animate-fade-in-up">
-              {typeof calculatedPrice === 'object' && calculatedPrice.original ? (
+              {typeof calculatedPrice === 'object' && calculatedPrice.original !== undefined ? (
                 // Display two prices (original and copy)
                 <div className="space-y-4">
                   <p className="text-gray-300 text-lg text-center mb-4">Орієнтовна вартість ремонту:</p>
@@ -166,7 +166,7 @@ const PhoneRepairCalculator = () => {
                 // Display single price
                 <div className="text-center">
                   <p className="text-gray-300 text-lg mb-2">Орієнтовна вартість ремонту:</p>
-                  <p className="text-5xl font-bold neon-text">{calculatedPrice} грн</p>
+                  <p className="text-5xl font-bold neon-text">{typeof calculatedPrice === 'number' ? calculatedPrice : JSON.stringify(calculatedPrice)} грн</p>
                   <p className="text-gray-400 text-sm mt-4">
                     * Точна вартість визначається після безкоштовної діагностики
                   </p>
