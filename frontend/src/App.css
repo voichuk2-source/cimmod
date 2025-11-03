@@ -180,8 +180,12 @@ body.light a:hover {
 }
 
 /* Calculator select fields - adaptive text color */
-/* Dark theme - white text */
-.calculator-select,
+/* Dark theme - white text on semi-transparent dark background */
+.calculator-select {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
 .calculator-select > span,
 .calculator-select [data-placeholder],
 .calculator-select span[data-radix-select-value-text] {
