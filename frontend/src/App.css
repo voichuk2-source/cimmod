@@ -179,6 +179,21 @@ body.light a:hover {
     color: #ff8c00;
 }
 
+/* Calculator select fields - orange text ONLY in light theme */
+/* Dark theme - keep WHITE text (default) */
+button.calc-select,
+button.calc-select > span,
+button.calc-select span[data-radix-select-value-text] {
+    color: #ffffff !important;
+}
+
+/* Light theme - ORANGE text */
+body.light button.calc-select,
+body.light button.calc-select > span,
+body.light button.calc-select span[data-radix-select-value-text] {
+    color: #ff8c00 !important;
+}
+
 /* Calculator select fields - adaptive for both themes */
 /* Dark theme - white text on dark background */
 button.calculator-select {
