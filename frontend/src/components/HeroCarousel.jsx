@@ -99,7 +99,7 @@ const HeroCarousel = () => {
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center px-4 md:px-8 lg:px-16">
-        <div className="max-w-2xl space-y-4 md:space-y-6">
+        <div className="max-w-2xl space-y-4 md:space-y-6 pb-16 md:pb-20">
           <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-500/30 to-orange-600/30 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-orange-500/20">
             <IconComponent className="w-8 h-8 md:w-10 md:h-10 text-orange-500 icon-glow" />
           </div>
