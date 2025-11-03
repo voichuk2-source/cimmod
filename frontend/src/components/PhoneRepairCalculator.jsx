@@ -106,7 +106,7 @@ const PhoneRepairCalculator = () => {
                 }}
                 disabled={!selectedBrand}
               >
-                <SelectTrigger className="bg-white/5 border-orange-500/30 disabled:opacity-50" style={{ color: '#ff8c00' }}>
+                <SelectTrigger className="calc-select bg-white/5 border-orange-500/30 disabled:opacity-50">
                   <SelectValue placeholder="Оберіть тип поломки" />
                 </SelectTrigger>
                 <SelectContent className="select-dropdown">
