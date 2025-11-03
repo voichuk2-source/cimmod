@@ -161,6 +161,36 @@ body.light .price-item:hover {
     background: rgba(255, 140, 0, 0.05);
 }
 
+/* Light theme button text */
+body.light button {
+    color: inherit;
+}
+
+body.light .futuristic-btn {
+    color: #ffffff !important;
+}
+
+/* Light theme links */
+body.light a:not(.futuristic-btn) {
+    color: #2d3748;
+}
+
+body.light a:hover {
+    color: #ff8c00;
+}
+
+/* Card text in light theme */
+body.light .glass-card h3,
+body.light .glass-card p,
+body.light .cta-card h3,
+body.light .cta-card p {
+    color: #1a1a1a !important;
+}
+
+body.light .glass-card .text-gray-300 {
+    color: #4a5568 !important;
+}
+
 /* Theme Toggle Button */
 .theme-toggle-btn {
     background: rgba(255, 140, 0, 0.1);
