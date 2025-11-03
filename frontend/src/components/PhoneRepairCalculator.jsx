@@ -57,9 +57,9 @@ const PhoneRepairCalculator = () => {
                 <SelectTrigger className="calc-select bg-white/5 border-orange-500/30">
                   <SelectValue placeholder="Оберіть виробника" />
                 </SelectTrigger>
-                <SelectContent className="select-dropdown">
+                <SelectContent className="calc-dropdown">
                   {brands.map((brand) => (
-                    <SelectItem key={brand} value={brand} className="select-item">
+                    <SelectItem key={brand} value={brand} className="calc-dropdown-item">
                       {brand}
                     </SelectItem>
                   ))}
