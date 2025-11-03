@@ -179,6 +179,33 @@ body.light a:hover {
     color: #ff8c00;
 }
 
+/* Calculator select dropdowns - theme adaptive */
+.select-dropdown {
+    background: #1a1a2e;
+    border: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+.select-item {
+    color: #ffffff;
+}
+
+.select-item:hover {
+    background: rgba(255, 140, 0, 0.2);
+}
+
+body.light .select-dropdown {
+    background: #ffffff;
+    border: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+body.light .select-item {
+    color: #1a1a1a;
+}
+
+body.light .select-item:hover {
+    background: rgba(255, 140, 0, 0.1);
+}
+
 /* Card text in light theme */
 body.light .glass-card h3,
 body.light .glass-card p,
