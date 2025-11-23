@@ -2,52 +2,34 @@ import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Laptop, Smartphone, WashingMachine, Gamepad2, Battery, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const carouselItems = [
+const API_URL = process.env.REACT_APP_BACKEND_URL;
+
+const defaultCarouselItems = [
   {
     id: 1,
     title: 'Ремонт ноутбуків',
     description: 'Професійний ремонт будь-якої складності',
-    icon: Laptop,
     link: '/laptops',
+    buttonText: 'Детальніше',
     image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=1200&q=80'
   },
   {
     id: 2,
     title: 'Чистка ноутбуків',
     description: 'Професійна чистка від пилу та заміна термопасти',
-    icon: WashingMachine,
     link: '/laptop-cleaning',
+    buttonText: 'Детальніше',
     image: 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=1200&q=80'
   },
   {
     id: 3,
     title: 'Ремонт телефонів',
     description: 'Швидкий ремонт iPhone, Samsung, Xiaomi',
-    icon: Smartphone,
     link: '/phones',
+    buttonText: 'Детальніше',
     image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1200&q=80'
-  },
-  {
-    id: 4,
-    title: 'Чистка консолей',
-    description: 'PlayStation, Xbox, Nintendo - професійна чистка',
-    icon: Gamepad2,
-    link: '#services',
-    image: 'https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=1200&q=80'
-  },
-  {
-    id: 5,
-    title: 'Ремонт зарядних станцій',
-    description: 'Діагностика та ремонт зарядних пристроїв',
-    icon: Battery,
-    link: '#services',
-    image: 'https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=1200&q=80'
-  },
-  {
-    id: 6,
-    title: 'Збірка комп\'ютерів',
-    description: 'Індивідуальна збірка ПК під ваші потреби',
-    icon: Wrench,
+  }
+];
     link: '#services',
     image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=1200&q=80'
   }
