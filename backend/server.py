@@ -1,5 +1,6 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, UploadFile, File
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -11,9 +12,12 @@ from typing import List, Dict, Any
 import uuid
 from datetime import datetime, timedelta
 import jwt
+import shutil
+import re
 from models import (
     CalculatorData, AdminLogin, UpdateCalculatorData,
-    PriceItem, ServiceItem, SocialLinks, PageContent, ImageUpload
+    PriceItem, ServiceItem, SocialLinks, PageContent, ImageUpload,
+    DynamicService, CreateDynamicService, UpdateDynamicService, SubCategory
 )
 
 
