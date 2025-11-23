@@ -474,6 +474,51 @@ const AdminPage = () => {
                         rows="3"
                       />
                     </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Ссылка на страницу</label>
+                        <input
+                          type="text"
+                          value={service.link || ''}
+                          onChange={(e) => updateService(index, 'link', e.target.value)}
+                          placeholder="/laptops или /phones"
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-500"
+                        />
+                        <p className="text-xs text-gray-400 mt-1">Куда ведет кнопка услуги (например: /laptops, /phones)</p>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">URL изображения</label>
+                        <input
+                          type="text"
+                          value={service.image || ''}
+                          onChange={(e) => updateService(index, 'image', e.target.value)}
+                          placeholder="https://... или оставьте пустым"
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-500"
+                        />
+                        <p className="text-xs text-gray-400 mt-1">Или загрузите изображение ниже</p>
+                      </div>
+                    </div>
+
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-gray-200 mb-2">Загрузить изображение</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            handleImageUpload(e.target.files[0], index);
+                          }
+                        }}
+                        className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-orange-500 file:text-white hover:file:bg-orange-600"
+                      />
+                      {service.image && (
+                        <div className="mt-2">
+                          <img src={service.image} alt="Preview" className="h-20 w-20 object-cover rounded-lg" />
+                        </div>
+                      )}
+                    </div>
+
                     <div className="flex justify-end">
                       <button
                         onClick={() => deleteService(index)}
