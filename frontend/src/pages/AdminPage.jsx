@@ -347,6 +347,104 @@ const AdminPage = () => {
     setPrices(updated);
   };
 
+  // Carousel functions
+  const addCarouselSlide = () => {
+    const newId = carousel.length > 0 ? Math.max(...carousel.map(s => s.id)) + 1 : 1;
+    setCarousel([...carousel, {
+      id: newId,
+      title: 'Новий слайд',
+      description: 'Опис слайду',
+      image: '',
+      link: '#',
+      buttonText: 'Детальніше'
+    }]);
+  };
+
+  const updateCarouselSlide = (index, field, value) => {
+    const updated = [...carousel];
+    updated[index][field] = value;
+    setCarousel(updated);
+  };
+
+  const deleteCarouselSlide = (index) => {
+    setCarousel(carousel.filter((_, i) => i !== index));
+  };
+
+  const handleUpdateCarousel = async () => {
+    setLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/carousel`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(carousel)
+      });
+
+      if (response.ok) {
+        toast.success('Карусель оновлено!');
+      } else {
+        toast.error('Помилка оновлення карусель');
+      }
+    } catch (error) {
+      toast.error('Помилка оновлення карусель');
+      console.error('Error updating carousel:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Gallery functions
+  const addGalleryImage = () => {
+    const newId = gallery.length > 0 ? Math.max(...gallery.map(i => i.id)) + 1 : 1;
+    setGallery([...gallery, {
+      id: newId,
+      url: '',
+      title: 'Нове зображення',
+      category: 'work'
+    }]);
+  };
+
+  const updateGalleryImage = (index, field, value) => {
+    const updated = [...gallery];
+    updated[index][field] = value;
+    setGallery(updated);
+  };
+
+  const deleteGalleryImage = (index) => {
+    setGallery(gallery.filter((_, i) => i !== index));
+  };
+
+  const handleUpdateGallery = async () => {
+    setLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/gallery`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(gallery)
+      });
+
+      if (response.ok) {
+        toast.success('Галерею оновлено!');
+      } else {
+        toast.error('Помилка оновлення галереї');
+      }
+    } catch (error) {
+      toast.error('Помилка оновлення галереї');
+      console.error('Error updating gallery:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center p-4">
