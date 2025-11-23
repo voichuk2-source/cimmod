@@ -383,18 +383,38 @@ const HomePage = () => {
             <p className="text-xl text-gray-400">Приклади нашої роботи</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {gallery.map((image) => (
-              <div key={image.id} className="gallery-item group aspect-video bg-gray-900">
-                <img 
-                  src={image.url} 
-                  alt={image.title || image.alt || 'Gallery image'} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                  <p className="text-white font-medium p-4">{image.title || image.alt || ''}</p>
-                </div>
-              </div>
-            ))}
+            {gallery.map((image) => {
+              const GalleryItem = ({ children }) => {
+                if (image.link) {
+                  return (
+                    <Link to={image.link} className="gallery-item group aspect-video bg-gray-900 cursor-pointer">
+                      {children}
+                    </Link>
+                  );
+                }
+                return (
+                  <div className="gallery-item group aspect-video bg-gray-900">
+                    {children}
+                  </div>
+                );
+              };
+
+              return (
+                <GalleryItem key={image.id}>
+                  <img 
+                    src={image.url} 
+                    alt={image.title || image.alt || 'Gallery image'} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                    <p className="text-white font-medium p-4">
+                      {image.title || image.alt || ''}
+                      {image.link && <span className="ml-2 text-orange-500">→</span>}
+                    </p>
+                  </div>
+                </GalleryItem>
+              );
+            })}
           </div>
         </div>
       </section>
