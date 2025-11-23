@@ -268,6 +268,34 @@ const AdminPage = () => {
     }]);
   };
 
+  const handleImageUpload = async (file, index) => {
+    const token = localStorage.getItem('adminToken');
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const response = await fetch(`${API_URL}/api/admin/upload-image`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        },
+        body: formData
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        const imageUrl = `${API_URL}${data.url}`;
+        updateService(index, 'image', imageUrl);
+        toast.success('Изображение загружено!');
+      } else {
+        toast.error('Ошибка загрузки изображения');
+      }
+    } catch (error) {
+      toast.error('Ошибка загрузки изображения');
+      console.error('Error uploading image:', error);
+    }
+  };
+
   const updateService = (index, field, value) => {
     const updated = [...services];
     updated[index][field] = value;
