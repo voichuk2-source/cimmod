@@ -348,6 +348,18 @@ async def update_carousel(slides: List[CarouselSlide], user = Depends(verify_tok
 @api_router.get("/gallery")
 async def get_gallery():
     gallery = await db.gallery.find({}, {"_id": 0}).to_list(100)
+    # If empty, seed default data from mockGallery
+    if not gallery:
+        default_gallery = [
+            {"id": 1, "url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80", "title": "Ремонт ноутбука", "category": "work"},
+            {"id": 2, "url": "https://images.unsplash.com/photo-1593642532871-8b12e02d091c?w=800&q=80", "title": "Ремонт телефона", "category": "work"},
+            {"id": 3, "url": "https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=800&q=80", "title": "Чистка техніки", "category": "work"},
+            {"id": 4, "url": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800&q=80", "title": "Робота з ноутбуками", "category": "work"},
+            {"id": 5, "url": "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=800&q=80", "title": "Ремонт консолі", "category": "work"},
+            {"id": 6, "url": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&q=80", "title": "Збірка ПК", "category": "work"}
+        ]
+        await db.gallery.insert_many(default_gallery)
+        gallery = default_gallery
     return gallery
 
 @api_router.put("/admin/gallery")
