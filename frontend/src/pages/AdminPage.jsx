@@ -451,6 +451,32 @@ const AdminPage = () => {
     }
   };
 
+  // Analytics functions
+  const loadAnalytics = async () => {
+    setAnalyticsLoading(true);
+    const token = localStorage.getItem('adminToken');
+    
+    try {
+      const response = await fetch(`${API_URL}/api/admin/analytics/stats?days=${analyticsDays}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setAnalytics(data);
+      } else {
+        toast.error('Помилка завантаження аналітики');
+      }
+    } catch (error) {
+      toast.error('Помилка завантаження аналітики');
+      console.error('Error loading analytics:', error);
+    } finally {
+      setAnalyticsLoading(false);
+    }
+  };
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center p-4">
