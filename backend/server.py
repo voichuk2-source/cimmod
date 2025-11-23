@@ -449,7 +449,9 @@ async def get_analytics_stats(user = Depends(verify_token), days: int = 30):
 app.include_router(api_router)
 
 # Serve uploaded images
-app.mount("/uploads", StaticFiles(directory="/app/backend/uploads"), name="uploads")
+uploads_dir = str(ROOT_DIR / "uploads")
+os.makedirs(uploads_dir, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
 
 app.add_middleware(
     CORSMiddleware,
