@@ -383,15 +383,15 @@ const HomePage = () => {
             <p className="text-xl text-gray-400">Приклади нашої роботи</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockGallery.map((image) => (
+            {gallery.map((image) => (
               <div key={image.id} className="gallery-item group aspect-video bg-gray-900">
                 <img 
                   src={image.url} 
-                  alt={image.alt} 
+                  alt={image.title || image.alt || 'Gallery image'} 
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                  <p className="text-white font-medium p-4">{image.alt}</p>
+                  <p className="text-white font-medium p-4">{image.title || image.alt || ''}</p>
                 </div>
               </div>
             ))}
