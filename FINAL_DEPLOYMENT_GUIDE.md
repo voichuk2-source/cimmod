@@ -18,8 +18,8 @@
 ## 📦 Шаг 1: Загрузка файлов на сервер
 
 **Скачайте 3 файла:**
-1. https://fixhub-ukraine.preview.emergentagent.com/cimm-backend.tar.gz
-2. https://fixhub-ukraine.preview.emergentagent.com/cimm-frontend.tar.gz
+1. https://repair-dashboard-18.preview.emergentagent.com/cimm-backend.tar.gz
+2. https://repair-dashboard-18.preview.emergentagent.com/cimm-frontend.tar.gz
 3. Эту инструкцию (можно не скачивать, она у вас есть)
 
 **Загрузите через FileZilla/WinSCP:**
