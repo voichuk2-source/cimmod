@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інструкція по установці CIMM на FastPanel</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        h3 { color: #16a085; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        pre code { background: none; color: #ecf0f1; }
+        blockquote { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 20px; margin: 20px 0; }
+        .warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 10px 20px; margin: 20px 0; }
+        .success { background: #d4edda; border-left: 4px solid #28a745; padding: 10px 20px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+<h1>🚀 Инструкция по установке сайта CIMM на сервер FastPanel</h1>
+
+<h2>📋 Содержание</h2>
+1. [Системные требования](#системные-требования)
+2. [Подготовка сервера](#подготовка-сервера)
+3. [Установка Node.js v20](#установка-nodejs-v20)
+4. [Установка и настройка MongoDB](#установка-и-настройка-mongodb)
+5. [Настройка Python окружения](#настройка-python-окружения)
+6. [Размещение файлов проекта](#размещение-файлов-проекта)
+7. [Настройка Backend](#настройка-backend)
+8. [Настройка Frontend](#настройка-frontend)
+9. [Настройка Nginx](#настройка-nginx)
+10. [Создание systemd сервисов](#создание-systemd-сервисов)
+11. [Запуск и проверка](#запуск-и-проверка)
+12. [Решение проблем](#решение-проблем)
+
+---
+
+<h2>Системные требования</h2>
+
+- **OS**: Ubuntu 24.04 (FastPanel)
+- **Node.js**: v20.x
+- **Python**: 3.12+ (с venv)
+- **MongoDB**: 7.0+
+- **Nginx**: последняя версия
+- **Домен**: cimm.od.ua
+
+---
+
+<h2>Подготовка сервера</h2>
+
+<h3>1. Подключитесь к серверу через SSH</h3>
+
+<pre><code>
+ssh root@your-server-ip
+</code></pre>
+
+<h3>2. Обновите систему</h3>
+
+<pre><code>
+apt update &amp;&amp; apt upgrade -y
+</code></pre>
+
+<h3>3. Создайте структуру каталогов</h3>
+
+<pre><code>
+<h1>Основной каталог сайта (для FastPanel)</h1>
+mkdir -p /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+</code></pre>
+
+---
+
+<h2>Установка Node.js v20</h2>
+
+<h3>1. Удалите старую версию Node.js (если установлена)</h3>
+
+<pre><code>
+<h1>Проверьте текущую версию</h1>
+node -v
+
+<h1>Если версия не v20, удалите старую версию</h1>
+apt remove -y nodejs npm
+</code></pre>
+
+<h3>2. Установите Node.js v20.x через NodeSource</h3>
+
+<pre><code>
+<h1>Добавьте репозиторий NodeSource для Node.js v20.x</h1>
+curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+
+<h1>Установите Node.js</h1>
+apt install -y nodejs
+
+<h1>Проверьте версию (должна быть v20.x.x)</h1>
+node -v
+npm -v
+</code></pre>
+
+<h3>3. Установите Yarn глобально</h3>
+
+<pre><code>
+npm install -g yarn
+yarn --version
+</code></pre>
+
+---
+
+<h2>Установка и настройка MongoDB</h2>
+
+<h3>1. Установите MongoDB 7.0</h3>
+
+<pre><code>
+<h1>Импортируйте публичный ключ MongoDB</h1>
+curl -fsSL https://pgp.mongodb.com/server-7.0.asc | \
+   gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+
+<h1>Создайте файл списка источников для MongoDB</h1>
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | \
+   tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+
+<h1>Обновите локальную базу пакетов</h1>
+apt update
+
+<h1>Установите MongoDB</h1>
+apt install -y mongodb-org
+</code></pre>
+
+<h3>2. Запустите MongoDB</h3>
+
+<pre><code>
+<h1>Запустите MongoDB</h1>
+systemctl start mongod
+
+<h1>Включите автозапуск</h1>
+systemctl enable mongod
+
+<h1>Проверьте статус</h1>
+systemctl status mongod
+</code></pre>
+
+<h3>3. Проверьте подключение к MongoDB</h3>
+
+<pre><code>
+mongosh --eval "db.version()"
+</code></pre>
+
+---
+
+<h2>Настройка Python окружения</h2>
+
+<h3>1. Установите Python и необходимые пакеты</h3>
+
+<pre><code>
+<h1>Python 3.12 уже должен быть установлен в Ubuntu 24.04</h1>
+python3 --version
+
+<h1>Установите pip и venv</h1>
+apt install -y python3-pip python3-venv
+</code></pre>
+
+<h3>2. Создайте виртуальное окружение для проекта</h3>
+
+<pre><code>
+<h1>Перейдите в каталог проекта</h1>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+
+<h1>Создайте виртуальное окружение</h1>
+python3 -m venv venv
+
+<h1>Активируйте виртуальное окружение</h1>
+source venv/bin/activate
+
+<h1>Проверьте, что pip работает</h1>
+pip --version
+</code></pre>
+
+&gt; ⚠️ **ВАЖНО**: Ubuntu 24.04 требует использования виртуального окружения (venv) для установки Python пакетов. Без этого вы получите ошибку `externally-managed-environment`.
+
+---
+
+<h2>Размещение файлов проекта</h2>
+
+<h3>1. Загрузите файлы проекта на сервер</h3>
+
+Вы можете использовать один из способов:
+
+#### Способ А: Через SCP/SFTP
+
+<pre><code>
+<h1>На вашем локальном компьютере (откуда у вас есть файлы проекта)</h1>
+<h1>Замените your-server-ip на IP вашего сервера</h1>
+
+<h1>Загрузите backend</h1>
+scp -r /path/to/your/project/backend root@your-server-ip:/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/
+
+<h1>Загрузите frontend</h1>
+scp -r /path/to/your/project/frontend root@your-server-ip:/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/
+</code></pre>
+
+#### Способ Б: Через Git (если проект в репозитории)
+
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+
+<h1>Клонируйте репозиторий</h1>
+git clone https://github.com/your-username/your-repo.git .
+
+<h1>Или если репозиторий уже клонирован, обновите его</h1>
+git pull origin main
+</code></pre>
+
+#### Способ В: Через FastPanel файловый менеджер
+
+1. Войдите в FastPanel
+2. Откройте File Manager
+3. Перейдите в `/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua`
+4. Загрузите архив с проектом и распакуйте его
+
+<h3>2. Проверьте структуру файлов</h3>
+
+После загрузки структура должна выглядеть так:
+
+</code></pre>
+/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/
+├── backend/
+│   ├── server.py
+│   ├── models.py
+│   ├── requirements.txt
+│   ├── .env (создадим позже)
+│   └── uploads/ (создастся автоматически)
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .env (создадим позже)
+└── venv/ (уже создали)
+</code></pre>
+
+<h3>3. Установите правильные права доступа</h3>
+
+<pre><code>
+<h1>Измените владельца всех файлов на пользователя FastPanel</h1>
+chown -R cimm_od_ua_usr49:cimm_od_ua_usr49 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+
+<h1>Установите права доступа</h1>
+chmod -R 755 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+</code></pre>
+
+---
+
+<h2>Настройка Backend</h2>
+
+<h3>1. Создайте .env файл для backend</h3>
+
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend
+
+<h1>Создайте .env файл</h1>
+cat &gt; .env &lt;&lt; 'EOF'
+MONGO_URL="mongodb://localhost:27017"
+DB_NAME="repairapp"
+CORS_ORIGINS="https://cimm.od.ua,http://cimm.od.ua"
+ADMIN_SECRET="cimm-admin-secret-key-2025"
+ADMIN_USERNAME="admin"
+ADMIN_PASSWORD="simm11223344"
+EOF
+</code></pre>
+
+<h3>2. Активируйте виртуальное окружение и установите зависимости</h3>
+
+<pre><code>
+<h1>Активируйте venv (если ещё не активировано)</h1>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+source venv/bin/activate
+
+<h1>Перейдите в каталог backend</h1>
+cd backend
+
+<h1>Установите зависимости Python</h1>
+pip install --upgrade pip
+pip install -r requirements.txt
+</code></pre>
+
+<h3>3. Создайте каталог для загрузок</h3>
+
+<pre><code>
+mkdir -p /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend/uploads
+chown -R cimm_od_ua_usr49:cimm_od_ua_usr49 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend/uploads
+chmod 755 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend/uploads
+</code></pre>
+
+<h3>4. Протестируйте backend локально</h3>
+
+<pre><code>
+<h1>Убедитесь, что venv активирован и вы в каталоге backend</h1>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend
+source ../venv/bin/activate
+
+<h1>Запустите сервер для теста</h1>
+python server.py
+</code></pre>
+
+Вы должны увидеть:
+</code></pre>
+INFO:     Started server process [xxxxx]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001
+</code></pre>
+
+Нажмите `Ctrl+C` для остановки тестового сервера.
+
+---
+
+<h2>Настройка Frontend</h2>
+
+<h3>1. Создайте .env файл для frontend</h3>
+
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend
+
+<h1>Создайте .env файл</h1>
+cat &gt; .env &lt;&lt; 'EOF'
+REACT_APP_BACKEND_URL=https://cimm.od.ua
+WDS_SOCKET_PORT=443
+REACT_APP_ENABLE_VISUAL_EDITS=false
+ENABLE_HEALTH_CHECK=false
+EOF
+</code></pre>
+
+&gt; ⚠️ **ВАЖНО**: `REACT_APP_BACKEND_URL` должен указывать на ваш домен. Все backend API запросы будут идти через Nginx proxy к `https://cimm.od.ua/api/*`
+
+<h3>2. Установите зависимости</h3>
+
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend
+
+<h1>Установите зависимости через yarn</h1>
+yarn install
+</code></pre>
+
+<h3>3. Соберите production версию</h3>
+
+<pre><code>
+<h1>Соберите production build</h1>
+yarn build
+</code></pre>
+
+Это создаст каталог `build/` с оптимизированной версией приложения.
+
+<h3>4. Проверьте сборку</h3>
+
+<pre><code>
+<h1>Проверьте, что каталог build создан</h1>
+ls -la build/
+
+<h1>Вы должны увидеть index.html и другие файлы</h1>
+</code></pre>
+
+---
+
+<h2>Настройка Nginx</h2>
+
+<h3>1. Создайте конфигурационный файл Nginx</h3>
+
+<pre><code>
+<h1>Создайте конфигурацию для сайта</h1>
+cat &gt; /etc/nginx/sites-available/cimm.od.ua &lt;&lt; 'EOF'
+server {
+    listen 80;
+    server_name cimm.od.ua www.cimm.od.ua;
+
+    # Перенаправление на HTTPS (после настройки SSL)
+    # return 301 https://$server_name$request_uri;
+
+    # Корневой каталог для frontend
+    root /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend/build;
+    index index.html;
+
+    # Логирование
+    access_log /var/log/nginx/cimm.od.ua.access.log;
+    error_log /var/log/nginx/cimm.od.ua.error.log;
+
+    # Backend API proxy
+    location /api/ {
+        proxy_pass http://localhost:8001/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        
+        # Увеличенные таймауты
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Загруженные файлы (изображения)
+    location /uploads/ {
+        alias /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend/uploads/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Статические файлы frontend
+    location /static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # React Router - все остальные запросы к index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Отключить логи для favicon и robots
+    location = /favicon.ico {
+        log_not_found off;
+        access_log off;
+    }
+
+    location = /robots.txt {
+        log_not_found off;
+        access_log off;
+    }
+}
+EOF
+</code></pre>
+
+<h3>2. Активируйте конфигурацию</h3>
+
+<pre><code>
+<h1>Создайте символическую ссылку</h1>
+ln -s /etc/nginx/sites-available/cimm.od.ua /etc/nginx/sites-enabled/
+
+<h1>Проверьте конфигурацию Nginx</h1>
+nginx -t
+</code></pre>
+
+Вы должны увидеть:
+</code></pre>
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+</code></pre>
+
+<h3>3. Перезапустите Nginx</h3>
+
+<pre><code>
+systemctl restart nginx
+systemctl status nginx
+</code></pre>
+
+<h3>4. (Опционально) Настройте SSL с Let's Encrypt</h3>
+
+<pre><code>
+<h1>Установите Certbot</h1>
+apt install -y certbot python3-certbot-nginx
+
+<h1>Получите SSL сертификат</h1>
+certbot --nginx -d cimm.od.ua -d www.cimm.od.ua
+
+<h1>Certbot автоматически обновит конфигурацию Nginx и добавит редирект на HTTPS</h1>
+</code></pre>
+
+---
+
+<h2>Создание systemd сервисов</h2>
+
+<h3>1. Создайте systemd сервис для Backend</h3>
+
+<pre><code>
+cat &gt; /etc/systemd/system/cimm-backend.service &lt;&lt; 'EOF'
+[Unit]
+Description=CIMM Backend FastAPI Service
+After=network.target mongod.service
+
+[Service]
+Type=simple
+User=cimm_od_ua_usr49
+Group=cimm_od_ua_usr49
+WorkingDirectory=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend
+Environment="PATH=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/venv/bin"
+ExecStart=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/venv/bin/python server.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+</code></pre>
+
+<h3>2. Создайте systemd сервис для Frontend (опционально для dev режима)</h3>
+
+&gt; **Примечание**: Для production обычно используется только собранная версия через Nginx. Но если вам нужен dev-сервер:
+
+<pre><code>
+cat &gt; /etc/systemd/system/cimm-frontend.service &lt;&lt; 'EOF'
+[Unit]
+Description=CIMM Frontend React Service
+After=network.target
+
+[Service]
+Type=simple
+User=cimm_od_ua_usr49
+Group=cimm_od_ua_usr49
+WorkingDirectory=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend
+Environment="PATH=/usr/bin"
+ExecStart=/usr/bin/yarn start
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+</code></pre>
+
+&gt; ⚠️ **Для production**: Этот сервис НЕ нужен, так как frontend уже собран в `build/` и раздаётся через Nginx.
+
+<h3>3. Активируйте и запустите сервисы</h3>
+
+<pre><code>
+<h1>Перезагрузите systemd daemon</h1>
+systemctl daemon-reload
+
+<h1>Включите автозапуск backend</h1>
+systemctl enable cimm-backend.service
+
+<h1>Запустите backend</h1>
+systemctl start cimm-backend.service
+
+<h1>Проверьте статус</h1>
+systemctl status cimm-backend.service
+</code></pre>
+
+---
+
+<h2>Запуск и проверка</h2>
+
+<h3>1. Проверьте, что все сервисы запущены</h3>
+
+<pre><code>
+<h1>MongoDB</h1>
+systemctl status mongod
+
+<h1>Backend</h1>
+systemctl status cimm-backend.service
+
+<h1>Nginx</h1>
+systemctl status nginx
+</code></pre>
+
+<h3>2. Проверьте логи</h3>
+
+<pre><code>
+<h1>Логи backend</h1>
+journalctl -u cimm-backend.service -f
+
+<h1>Логи Nginx</h1>
+tail -f /var/log/nginx/cimm.od.ua.error.log
+tail -f /var/log/nginx/cimm.od.ua.access.log
+</code></pre>
+
+<h3>3. Проверьте работу сайта</h3>
+
+Откройте в браузере:
+- **Frontend**: http://cimm.od.ua (или https://cimm.od.ua если SSL настроен)
+- **Backend API**: http://cimm.od.ua/api/health (должен вернуть `{"status":"healthy"}`)
+
+<h3>4. Проверьте работу админ-панели</h3>
+
+1. Откройте: http://cimm.od.ua/admin
+2. Войдите с учетными данными:
+   - **Логин**: `admin`
+   - **Пароль**: `simm11223344`
+
+<h3>5. Тестирование функциональности</h3>
+
+- ✅ Главная страница загружается
+- ✅ Калькуляторы работают (/phones, /laptops)
+- ✅ Страница контактов с картой (/contacts)
+- ✅ Админ-панель (/admin)
+- ✅ Загрузка изображений работает
+- ✅ Темная/светлая тема переключается
+- ✅ SEO мета-теги присутствуют
+
+---
+
+<h2>Решение проблем</h2>
+
+<h3>Проблема 1: Backend не запускается</h3>
+
+**Симптомы**: 
+</code></pre>
+systemctl status cimm-backend.service
+● cimm-backend.service - CIMM Backend FastAPI Service
+   Active: failed
+</code></pre>
+
+**Решение**:
+
+<pre><code>
+<h1>Проверьте логи</h1>
+journalctl -u cimm-backend.service -n 50
+
+<h1>Проверьте, что venv активирован и зависимости установлены</h1>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+source venv/bin/activate
+cd backend
+pip list
+
+<h1>Попробуйте запустить вручную для диагностики</h1>
+python server.py
+</code></pre>
+
+<h3>Проблема 2: Ошибка "externally-managed-environment"</h3>
+
+**Симптомы**: 
+</code></pre>
+error: externally-managed-environment
+</code></pre>
+
+**Решение**: Вы забыли создать или активировать виртуальное окружение. Вернитесь к разделу [Настройка Python окружения](#настройка-python-окружения).
+
+<h3>Проблема 3: MongoDB не подключается</h3>
+
+**Симптомы**: Backend логи показывают ошибки подключения к MongoDB
+
+**Решение**:
+
+<pre><code>
+<h1>Проверьте статус MongoDB</h1>
+systemctl status mongod
+
+<h1>Если не запущен</h1>
+systemctl start mongod
+
+<h1>Проверьте порт</h1>
+netstat -tuln | grep 27017
+
+<h1>Проверьте подключение</h1>
+mongosh --eval "db.version()"
+</code></pre>
+
+<h3>Проблема 4: 502 Bad Gateway</h3>
+
+**Симптомы**: При открытии сайта показывается "502 Bad Gateway"
+
+**Решение**:
+
+<pre><code>
+<h1>Проверьте, что backend запущен</h1>
+systemctl status cimm-backend.service
+
+<h1>Проверьте, что backend слушает на порту 8001</h1>
+netstat -tuln | grep 8001
+
+<h1>Проверьте логи Nginx</h1>
+tail -f /var/log/nginx/cimm.od.ua.error.log
+
+<h1>Перезапустите backend</h1>
+systemctl restart cimm-backend.service
+</code></pre>
+
+<h3>Проблема 5: Node.js версия неправильная</h3>
+
+**Симптомы**: 
+</code></pre>
+yarn install
+error Your current Node version is v18.x.x but this app requires v20.x
+</code></pre>
+
+**Решение**: Вернитесь к разделу [Установка Node.js v20](#установка-nodejs-v20) и обновите Node.js.
+
+<h3>Проблема 6: Права доступа</h3>
+
+**Симптомы**: Ошибки "Permission denied" в логах
+
+**Решение**:
+
+<pre><code>
+<h1>Установите правильного владельца</h1>
+chown -R cimm_od_ua_usr49:cimm_od_ua_usr49 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+
+<h1>Установите права</h1>
+chmod -R 755 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua
+
+<h1>Для каталога uploads</h1>
+chmod 755 /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend/uploads
+</code></pre>
+
+<h3>Проблема 7: Frontend показывает ошибки API</h3>
+
+**Симптомы**: В консоли браузера ошибки "Failed to fetch", "Network error"
+
+**Решение**:
+
+1. Проверьте `.env` файл frontend:
+<pre><code>
+cat /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend/.env
+</code></pre>
+
+Должно быть: `REACT_APP_BACKEND_URL=https://cimm.od.ua`
+
+2. Пересоберите frontend:
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend
+yarn build
+</code></pre>
+
+3. Проверьте конфигурацию Nginx (раздел `location /api/`)
+
+---
+
+<h2>🎉 Поздравляем!</h2>
+
+Если все шаги выполнены правильно, ваш сайт CIMM теперь работает на сервере FastPanel!
+
+<h3>Полезные команды для управления</h3>
+
+<pre><code>
+<h1>Перезапуск всех сервисов</h1>
+systemctl restart mongod
+systemctl restart cimm-backend.service
+systemctl restart nginx
+
+<h1>Просмотр логов</h1>
+journalctl -u cimm-backend.service -f
+tail -f /var/log/nginx/cimm.od.ua.error.log
+
+<h1>Проверка статуса</h1>
+systemctl status mongod
+systemctl status cimm-backend.service
+systemctl status nginx
+
+<h1>Пересборка frontend после изменений</h1>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend
+yarn build
+</code></pre>
+
+<h3>Обновление кода</h3>
+
+Когда вы вносите изменения в код:
+
+**Backend**:
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend
+<h1>Загрузите новые файлы (через SCP, Git, или FastPanel)</h1>
+systemctl restart cimm-backend.service
+</code></pre>
+
+**Frontend**:
+<pre><code>
+cd /var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend
+<h1>Загрузите новые файлы</h1>
+yarn install  # если изменились зависимости
+yarn build
+<h1>Nginx автоматически подхватит новые файлы</h1>
+</code></pre>
+
+---
+
+<h2>📞 Контакты</h2>
+
+Если возникли вопросы или проблемы при развертывании, обращайтесь к документации FastPanel или в службу поддержки.
+
+**Важные файлы для справки**:
+- Backend: `/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend/server.py`
+- Frontend: `/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/frontend/.env`
+- Nginx: `/etc/nginx/sites-available/cimm.od.ua`
+- Systemd: `/etc/systemd/system/cimm-backend.service`
+
+Удачного развертывания! 🚀
+</body>
+</html>
