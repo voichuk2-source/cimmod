@@ -849,6 +849,16 @@ const AdminPage = () => {
                         className="w-full px-3 py-2 bg-white/5 border border-white/20 rounded-lg text-white text-sm"
                       />
                     </div>
+                    <div className="mb-3">
+                      <label className="block text-sm font-medium text-gray-200 mb-2">Ссылка при клике (опционально)</label>
+                      <input
+                        type="text"
+                        value={image.link || ''}
+                        onChange={(e) => updateGalleryImage(index, 'link', e.target.value)}
+                        placeholder="/laptops или https://..."
+                        className="w-full px-3 py-2 bg-white/5 border border-white/20 rounded-lg text-white text-sm"
+                      />
+                    </div>
                     {image.url && (
                       <div className="mb-3">
                         <img src={image.url} alt="Preview" className="w-full h-32 object-cover rounded-lg" />
