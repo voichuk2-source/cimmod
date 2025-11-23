@@ -721,6 +721,159 @@ const AdminPage = () => {
             </div>
           )}
 
+          {/* Carousel Tab */}
+          {activeTab === 'carousel' && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-white">Управление каруселью</h2>
+                <button
+                  onClick={addCarouselSlide}
+                  className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all"
+                >
+                  + Добавить слайд
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {carousel.map((slide, index) => (
+                  <div key={slide.id} className="bg-white/5 p-4 rounded-lg border border-white/10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Заголовок</label>
+                        <input
+                          type="text"
+                          value={slide.title}
+                          onChange={(e) => updateCarouselSlide(index, 'title', e.target.value)}
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Ссылка</label>
+                        <input
+                          type="text"
+                          value={slide.link}
+                          onChange={(e) => updateCarouselSlide(index, 'link', e.target.value)}
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                    </div>
+                    <div className="mb-4">
+                      <label className="block text-sm font-medium text-gray-200 mb-2">Описание</label>
+                      <textarea
+                        value={slide.description}
+                        onChange={(e) => updateCarouselSlide(index, 'description', e.target.value)}
+                        className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        rows="2"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">URL изображения</label>
+                        <input
+                          type="text"
+                          value={slide.image}
+                          onChange={(e) => updateCarouselSlide(index, 'image', e.target.value)}
+                          placeholder="https://..."
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-200 mb-2">Текст кнопки</label>
+                        <input
+                          type="text"
+                          value={slide.buttonText}
+                          onChange={(e) => updateCarouselSlide(index, 'buttonText', e.target.value)}
+                          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                        />
+                      </div>
+                    </div>
+                    {slide.image && (
+                      <div className="mb-4">
+                        <img src={slide.image} alt="Preview" className="h-32 w-auto object-cover rounded-lg" />
+                      </div>
+                    )}
+                    <div className="flex justify-end">
+                      <button
+                        onClick={() => deleteCarouselSlide(index)}
+                        className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all"
+                      >
+                        Удалить
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={handleUpdateCarousel}
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+              >
+                {loading ? 'Сохранение...' : 'Сохранить карусель'}
+              </button>
+            </div>
+          )}
+
+          {/* Gallery Tab */}
+          {activeTab === 'gallery' && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-white">Управление галереей</h2>
+                <button
+                  onClick={addGalleryImage}
+                  className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all"
+                >
+                  + Добавить изображение
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {gallery.map((image, index) => (
+                  <div key={image.id} className="bg-white/5 p-4 rounded-lg border border-white/10">
+                    <div className="mb-3">
+                      <label className="block text-sm font-medium text-gray-200 mb-2">Название</label>
+                      <input
+                        type="text"
+                        value={image.title || ''}
+                        onChange={(e) => updateGalleryImage(index, 'title', e.target.value)}
+                        className="w-full px-3 py-2 bg-white/5 border border-white/20 rounded-lg text-white text-sm"
+                      />
+                    </div>
+                    <div className="mb-3">
+                      <label className="block text-sm font-medium text-gray-200 mb-2">URL изображения</label>
+                      <input
+                        type="text"
+                        value={image.url}
+                        onChange={(e) => updateGalleryImage(index, 'url', e.target.value)}
+                        placeholder="https://..."
+                        className="w-full px-3 py-2 bg-white/5 border border-white/20 rounded-lg text-white text-sm"
+                      />
+                    </div>
+                    {image.url && (
+                      <div className="mb-3">
+                        <img src={image.url} alt="Preview" className="w-full h-32 object-cover rounded-lg" />
+                      </div>
+                    )}
+                    <button
+                      onClick={() => deleteGalleryImage(index)}
+                      className="w-full px-3 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition-all"
+                    >
+                      Удалить
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={handleUpdateGallery}
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50"
+              >
+                {loading ? 'Сохранение...' : 'Сохранить галерею'}
+              </button>
+            </div>
+          )}
+
           {/* Calculator Tab */}
           {activeTab === 'calculator' && (
             <div className="space-y-6">
