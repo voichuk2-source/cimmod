@@ -303,6 +303,36 @@ async def delete_dynamic_service(service_id: str, user = Depends(verify_token)):
 @api_router.get("/carousel")
 async def get_carousel():
     carousel = await db.carousel.find({}, {"_id": 0}).to_list(100)
+    # If empty, seed default data
+    if not carousel:
+        default_carousel = [
+            {
+                "id": 1,
+                "title": "Ремонт ноутбуків",
+                "description": "Професійний ремонт будь-якої складності",
+                "link": "/laptops",
+                "buttonText": "Детальніше",
+                "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=1200&q=80"
+            },
+            {
+                "id": 2,
+                "title": "Чистка ноутбуків",
+                "description": "Професійна чистка від пилу та заміна термопасти",
+                "link": "/laptop-cleaning",
+                "buttonText": "Детальніше",
+                "image": "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=1200&q=80"
+            },
+            {
+                "id": 3,
+                "title": "Ремонт телефонів",
+                "description": "Швидкий ремонт iPhone, Samsung, Xiaomi",
+                "link": "/phones",
+                "buttonText": "Детальніше",
+                "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1200&q=80"
+            }
+        ]
+        await db.carousel.insert_many(default_carousel)
+        carousel = default_carousel
     return carousel
 
 @api_router.put("/admin/carousel")
