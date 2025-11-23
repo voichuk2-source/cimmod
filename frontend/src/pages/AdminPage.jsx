@@ -404,7 +404,8 @@ const AdminPage = () => {
       id: newId,
       url: '',
       title: 'Нове зображення',
-      category: 'work'
+      category: 'work',
+      link: ''
     }]);
   };
 
