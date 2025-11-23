@@ -1,0 +1,16 @@
+[Unit]
+Description=CIMM Backend FastAPI Service
+After=network.target mongod.service
+
+[Service]
+Type=simple
+User=cimm_od_ua_usr49
+Group=cimm_od_ua_usr49
+WorkingDirectory=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/backend
+Environment="PATH=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/venv/bin"
+ExecStart=/var/www/cimm_od_ua_usr49/data/www/cimm.od.ua/venv/bin/python server.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
