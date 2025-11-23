@@ -12,6 +12,7 @@ import PhoneScreenRepairPage from "./pages/services/PhoneScreenRepairPage";
 import PhoneBatteryRepairPage from "./pages/services/PhoneBatteryRepairPage";
 import LaptopHDDRepairPage from "./pages/services/LaptopHDDRepairPage";
 import ScrollToTop from "./components/ScrollToTop";
+import AnalyticsTracker from "./components/AnalyticsTracker";
 import { Toaster } from "./components/ui/sonner";
 import { ThemeProvider } from "./context/ThemeContext";
 
@@ -21,6 +22,7 @@ function App() {
       <div className="App">
         <BrowserRouter>
           <ScrollToTop />
+          <AnalyticsTracker />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/phones" element={<PhonesPage />} />
