@@ -18,7 +18,7 @@ from models import (
     CalculatorData, AdminLogin, UpdateCalculatorData,
     PriceItem, ServiceItem, SocialLinks, PageContent, ImageUpload,
     DynamicService, CreateDynamicService, UpdateDynamicService, SubCategory,
-    CarouselSlide, GalleryImage
+    CarouselSlide, GalleryImage, AnalyticsVisit
 )
 
 
