@@ -299,6 +299,36 @@ async def delete_dynamic_service(service_id: str, user = Depends(verify_token)):
         raise HTTPException(status_code=404, detail="Service not found")
     return {"message": "Service deleted successfully"}
 
+# Carousel endpoints
+@api_router.get("/carousel")
+async def get_carousel():
+    carousel = await db.carousel.find({}, {"_id": 0}).to_list(100)
+    return carousel
+
+@api_router.put("/admin/carousel")
+async def update_carousel(slides: List[CarouselSlide], user = Depends(verify_token)):
+    # Delete all existing slides
+    await db.carousel.delete_many({})
+    # Insert new slides
+    if slides:
+        await db.carousel.insert_many([slide.dict() for slide in slides])
+    return {"message": "Carousel updated successfully"}
+
+# Gallery endpoints
+@api_router.get("/gallery")
+async def get_gallery():
+    gallery = await db.gallery.find({}, {"_id": 0}).to_list(100)
+    return gallery
+
+@api_router.put("/admin/gallery")
+async def update_gallery(images: List[GalleryImage], user = Depends(verify_token)):
+    # Delete all existing images
+    await db.gallery.delete_many({})
+    # Insert new images
+    if images:
+        await db.gallery.insert_many([img.dict() for img in images])
+    return {"message": "Gallery updated successfully"}
+
 # Include the router in the main app
 app.include_router(api_router)
 
