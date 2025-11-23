@@ -30,10 +30,6 @@ const defaultCarouselItems = [
     image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1200&q=80'
   }
 ];
-    link: '#services',
-    image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=1200&q=80'
-  }
-];
 
 const HeroCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
