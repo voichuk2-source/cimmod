@@ -61,6 +61,12 @@ const AdminPage = () => {
   });
   const [uploadingImage, setUploadingImage] = useState(false);
 
+  // Carousel state
+  const [carousel, setCarousel] = useState([]);
+  
+  // Gallery state
+  const [gallery, setGallery] = useState([]);
+
   // Check authentication on mount
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
