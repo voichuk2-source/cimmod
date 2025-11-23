@@ -101,15 +101,12 @@ const HeroCarousel = () => {
       {/* Content */}
       <div className="relative z-10 h-full flex items-center px-4 md:px-8 lg:px-16">
         <div className="max-w-2xl space-y-4 md:space-y-6 pb-16 md:pb-20">
-          <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-500/30 to-orange-600/30 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-orange-500/20">
-            <IconComponent className="w-8 h-8 md:w-10 md:h-10 text-orange-500 icon-glow" />
-          </div>
           
-          <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white leading-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white leading-tight" style={{textShadow: '2px 2px 4px rgba(0,0,0,0.8)'}}>
             {currentItem.title}
           </h2>
           
-          <p className="text-base md:text-lg lg:text-xl text-gray-200">
+          <p className="text-base md:text-lg lg:text-xl text-gray-200" style={{textShadow: '2px 2px 4px rgba(0,0,0,0.8)'}}>
             {currentItem.description}
           </p>
 
@@ -117,7 +114,7 @@ const HeroCarousel = () => {
             to={currentItem.link}
             className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,140,0,0.5)] text-sm md:text-base"
           >
-            Дізнатися більше
+            {currentItem.buttonText || 'Дізнатися більше'}
             <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
           </Link>
         </div>
