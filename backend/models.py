@@ -62,6 +62,7 @@ class GalleryImage(BaseModel):
     url: str
     title: Optional[str] = None
     category: Optional[str] = "work"
+    link: Optional[str] = None  # Link when clicking on image
 
 class DynamicService(BaseModel):
     id: str
