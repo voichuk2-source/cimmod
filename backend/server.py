@@ -371,6 +371,80 @@ async def update_gallery(images: List[GalleryImage], user = Depends(verify_token
         await db.gallery.insert_many([img.dict() for img in images])
     return {"message": "Gallery updated successfully"}
 
+# Analytics endpoints
+@api_router.post("/analytics/visit")
+async def track_visit(visit: AnalyticsVisit):
+    """Track page visit - public endpoint"""
+    visit_data = visit.dict()
+    visit_data['timestamp'] = datetime.now(timezone.utc).isoformat()
+    await db.analytics.insert_one(visit_data)
+    return {"status": "ok"}
+
+@api_router.get("/admin/analytics/stats")
+async def get_analytics_stats(user = Depends(verify_token), days: int = 30):
+    """Get analytics statistics for admin"""
+    from datetime import timedelta
+    
+    # Calculate date range
+    end_date = datetime.now(timezone.utc)
+    start_date = end_date - timedelta(days=days)
+    
+    # Get all visits in date range
+    visits = await db.analytics.find({
+        "timestamp": {"$gte": start_date.isoformat()}
+    }).to_list(10000)
+    
+    # Calculate statistics
+    total_visits = len(visits)
+    
+    # Top pages
+    page_counts = {}
+    for visit in visits:
+        page = visit.get('page', '/')
+        page_counts[page] = page_counts.get(page, 0) + 1
+    top_pages = sorted(page_counts.items(), key=lambda x: x[1], reverse=True)[:10]
+    
+    # Referrers (sources)
+    referrer_counts = {}
+    for visit in visits:
+        ref = visit.get('referrer', 'Direct')
+        if not ref or ref == 'null':
+            ref = 'Direct'
+        elif 'google' in ref.lower():
+            ref = 'Google'
+        elif 'facebook' in ref.lower() or 'fb' in ref.lower():
+            ref = 'Facebook'
+        elif 'instagram' in ref.lower():
+            ref = 'Instagram'
+        elif 'tiktok' in ref.lower():
+            ref = 'TikTok'
+        else:
+            ref = 'Other'
+        referrer_counts[ref] = referrer_counts.get(ref, 0) + 1
+    top_referrers = sorted(referrer_counts.items(), key=lambda x: x[1], reverse=True)[:10]
+    
+    # Geography (cities)
+    city_counts = {}
+    for visit in visits:
+        city = visit.get('city', 'Unknown')
+        if city:
+            city_counts[city] = city_counts.get(city, 0) + 1
+    top_cities = sorted(city_counts.items(), key=lambda x: x[1], reverse=True)[:10]
+    
+    # Visits by day
+    daily_visits = {}
+    for visit in visits:
+        date_str = visit.get('timestamp', '')[:10]  # Get YYYY-MM-DD
+        daily_visits[date_str] = daily_visits.get(date_str, 0) + 1
+    
+    return {
+        "total_visits": total_visits,
+        "top_pages": [{"page": p, "visits": c} for p, c in top_pages],
+        "top_referrers": [{"source": r, "visits": c} for r, c in top_referrers],
+        "top_cities": [{"city": c, "visits": v} for c, v in top_cities],
+        "daily_visits": [{"date": d, "visits": v} for d, v in sorted(daily_visits.items())]
+    }
+
 # Include the router in the main app
 app.include_router(api_router)
 
