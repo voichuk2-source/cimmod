@@ -206,7 +206,7 @@ def create_slug(title: str) -> str:
 async def upload_image(file: UploadFile = File(...), user = Depends(verify_token)):
     try:
         # Create uploads directory if it doesn't exist
-        upload_dir = Path("/app/backend/uploads")
+        upload_dir = ROOT_DIR / "uploads"
         upload_dir.mkdir(exist_ok=True)
         
         # Generate unique filename
