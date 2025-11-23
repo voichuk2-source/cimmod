@@ -38,3 +38,40 @@ class ImageUpload(BaseModel):
     filename: str
     url: str
     category: str  # "service", "gallery", "hero"
+
+class SubCategory(BaseModel):
+    id: str
+    title: str
+    description: str
+    price: str
+    features: Optional[List[str]] = []
+    image: Optional[str] = None
+
+class DynamicService(BaseModel):
+    id: str
+    slug: str  # URL slug for the service page
+    icon: str
+    title: str
+    description: str
+    heroImage: Optional[str] = None
+    features: List[str]
+    subCategories: Optional[List[SubCategory]] = []
+    content: Optional[Dict[str, Any]] = {}  # Additional page content
+    
+class CreateDynamicService(BaseModel):
+    icon: str
+    title: str
+    description: str
+    heroImage: Optional[str] = None
+    features: List[str]
+    subCategories: Optional[List[SubCategory]] = []
+    content: Optional[Dict[str, Any]] = {}
+
+class UpdateDynamicService(BaseModel):
+    icon: Optional[str] = None
+    title: Optional[str] = None
+    description: Optional[str] = None
+    heroImage: Optional[str] = None
+    features: Optional[List[str]] = None
+    subCategories: Optional[List[SubCategory]] = None
+    content: Optional[Dict[str, Any]] = None
