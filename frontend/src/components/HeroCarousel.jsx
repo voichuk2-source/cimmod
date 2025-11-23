@@ -38,6 +38,26 @@ const defaultCarouselItems = [
 const HeroCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [carouselItems, setCarouselItems] = useState(defaultCarouselItems);
+
+  // Load carousel from API
+  useEffect(() => {
+    const loadCarousel = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/carousel`);
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.length > 0) {
+            setCarouselItems(data);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading carousel:', error);
+        // Use default items on error
+      }
+    };
+    loadCarousel();
+  }, []);
 
   useEffect(() => {
     if (!isAutoPlaying) return;
@@ -47,7 +67,7 @@ const HeroCarousel = () => {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, carouselItems.length]);
 
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev - 1 + carouselItems.length) % carouselItems.length);
@@ -65,7 +85,6 @@ const HeroCarousel = () => {
   };
 
   const currentItem = carouselItems[currentIndex];
-  const IconComponent = currentItem.icon;
 
   return (
     <div className="hero-carousel relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden rounded-2xl border border-orange-500/20">
