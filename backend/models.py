@@ -64,6 +64,15 @@ class GalleryImage(BaseModel):
     category: Optional[str] = "work"
     link: Optional[str] = None  # Link when clicking on image
 
+class AnalyticsVisit(BaseModel):
+    timestamp: str
+    page: str
+    referrer: Optional[str] = None
+    userAgent: Optional[str] = None
+    ip: Optional[str] = None
+    country: Optional[str] = None
+    city: Optional[str] = None
+
 class DynamicService(BaseModel):
     id: str
     slug: str  # URL slug for the service page
