@@ -35,6 +35,26 @@ const HomePage = () => {
     message: ''
   });
 
+  const [gallery, setGallery] = useState(mockGallery);
+
+  // Load gallery from API
+  useEffect(() => {
+    const loadGallery = async () => {
+      try {
+        const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/gallery`);
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.length > 0) {
+            setGallery(data);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading gallery:', error);
+      }
+    };
+    loadGallery();
+  }, []);
+
   const handleBookingSubmit = (e) => {
     e.preventDefault();
     console.log('Booking submitted:', bookingForm);
