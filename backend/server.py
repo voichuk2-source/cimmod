@@ -192,8 +192,117 @@ async def update_page_content(page_content: PageContent, user = Depends(verify_t
     )
     return {"message": "Page content updated successfully"}
 
+# Helper function to create slug from title
+def create_slug(title: str) -> str:
+    # Convert to lowercase and replace spaces with hyphens
+    slug = title.lower()
+    slug = re.sub(r'[^\w\s-]', '', slug)
+    slug = re.sub(r'[-\s]+', '-', slug)
+    return slug
+
+# Image upload endpoint
+@api_router.post("/admin/upload-image")
+async def upload_image(file: UploadFile = File(...), user = Depends(verify_token)):
+    try:
+        # Create uploads directory if it doesn't exist
+        upload_dir = Path("/app/backend/uploads")
+        upload_dir.mkdir(exist_ok=True)
+        
+        # Generate unique filename
+        file_extension = Path(file.filename).suffix
+        unique_filename = f"{uuid.uuid4()}{file_extension}"
+        file_path = upload_dir / unique_filename
+        
+        # Save file
+        with open(file_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        # Return URL (will be served via static files)
+        file_url = f"/uploads/{unique_filename}"
+        
+        return {"url": file_url, "filename": unique_filename}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
+# Dynamic Services endpoints
+@api_router.get("/dynamic-services")
+async def get_dynamic_services():
+    services = await db.dynamic_services.find({}, {"_id": 0}).to_list(1000)
+    return services
+
+@api_router.get("/dynamic-services/{slug}")
+async def get_dynamic_service(slug: str):
+    service = await db.dynamic_services.find_one({"slug": slug}, {"_id": 0})
+    if not service:
+        raise HTTPException(status_code=404, detail="Service not found")
+    return service
+
+@api_router.post("/admin/dynamic-services")
+async def create_dynamic_service(service: CreateDynamicService, user = Depends(verify_token)):
+    # Create slug from title
+    slug = create_slug(service.title)
+    
+    # Check if slug already exists
+    existing = await db.dynamic_services.find_one({"slug": slug})
+    if existing:
+        # Add number to make unique
+        counter = 1
+        while existing:
+            new_slug = f"{slug}-{counter}"
+            existing = await db.dynamic_services.find_one({"slug": new_slug})
+            counter += 1
+        slug = new_slug
+    
+    # Create service document
+    service_id = str(uuid.uuid4())
+    service_doc = {
+        "id": service_id,
+        "slug": slug,
+        **service.dict()
+    }
+    
+    await db.dynamic_services.insert_one(service_doc)
+    
+    return {"message": "Service created successfully", "id": service_id, "slug": slug}
+
+@api_router.put("/admin/dynamic-services/{service_id}")
+async def update_dynamic_service(service_id: str, service: UpdateDynamicService, user = Depends(verify_token)):
+    # Get existing service
+    existing = await db.dynamic_services.find_one({"id": service_id})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Service not found")
+    
+    # Prepare update data
+    update_data = {k: v for k, v in service.dict().items() if v is not None}
+    
+    # If title is updated, update slug too
+    if "title" in update_data:
+        new_slug = create_slug(update_data["title"])
+        # Check if new slug is different and unique
+        if new_slug != existing["slug"]:
+            slug_exists = await db.dynamic_services.find_one({"slug": new_slug, "id": {"$ne": service_id}})
+            if not slug_exists:
+                update_data["slug"] = new_slug
+    
+    await db.dynamic_services.update_one(
+        {"id": service_id},
+        {"$set": update_data}
+    )
+    
+    return {"message": "Service updated successfully"}
+
+@api_router.delete("/admin/dynamic-services/{service_id}")
+async def delete_dynamic_service(service_id: str, user = Depends(verify_token)):
+    result = await db.dynamic_services.delete_one({"id": service_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Service not found")
+    return {"message": "Service deleted successfully"}
+
 # Include the router in the main app
 app.include_router(api_router)
+
+# Serve uploaded images
+app.mount("/uploads", StaticFiles(directory="/app/backend/uploads"), name="uploads")
 
 app.add_middleware(
     CORSMiddleware,
