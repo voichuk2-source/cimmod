@@ -46,6 +46,21 @@ const AdminPage = () => {
     laptop_cleaning: null
   });
 
+  // Dynamic services state
+  const [dynamicServices, setDynamicServices] = useState([]);
+  const [editingDynamicService, setEditingDynamicService] = useState(null);
+  const [isCreatingService, setIsCreatingService] = useState(false);
+  const [serviceForm, setServiceForm] = useState({
+    icon: 'HardDrive',
+    title: '',
+    description: '',
+    heroImage: '',
+    features: [''],
+    subCategories: [],
+    content: {}
+  });
+  const [uploadingImage, setUploadingImage] = useState(false);
+
   // Check authentication on mount
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
