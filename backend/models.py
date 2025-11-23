@@ -24,6 +24,8 @@ class ServiceItem(BaseModel):
     title: str
     description: str
     features: List[str]
+    link: Optional[str] = None  # Link to service page
+    image: Optional[str] = None  # Service image URL
 
 class SocialLinks(BaseModel):
     instagram: str
