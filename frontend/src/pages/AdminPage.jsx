@@ -67,6 +67,11 @@ const AdminPage = () => {
   // Gallery state
   const [gallery, setGallery] = useState([]);
 
+  // Analytics state
+  const [analytics, setAnalytics] = useState(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsDays, setAnalyticsDays] = useState(30);
+
   // Check authentication on mount
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
