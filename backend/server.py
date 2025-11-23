@@ -72,7 +72,7 @@ async def get_status_checks():
 
 # Admin authentication
 SECRET_KEY = os.environ.get('ADMIN_SECRET', 'your-secret-key-change-in-production')
-ADMIN_USERNAME = 'admin'
+ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'admin')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'simm11223344')
 security = HTTPBearer()
 
