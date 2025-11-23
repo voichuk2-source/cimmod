@@ -49,6 +49,20 @@ class SubCategory(BaseModel):
     features: Optional[List[str]] = []
     image: Optional[str] = None
 
+class CarouselSlide(BaseModel):
+    id: int
+    title: str
+    description: str
+    image: str
+    link: str
+    buttonText: str
+
+class GalleryImage(BaseModel):
+    id: int
+    url: str
+    title: Optional[str] = None
+    category: Optional[str] = "work"
+
 class DynamicService(BaseModel):
     id: str
     slug: str  # URL slug for the service page
