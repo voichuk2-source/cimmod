@@ -922,6 +922,113 @@ const AdminPage = () => {
             </div>
           )}
 
+          {/* Analytics Tab */}
+          {activeTab === 'analytics' && (
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-white">Статистика відвідувань</h2>
+                <div className="flex gap-2">
+                  <select
+                    value={analyticsDays}
+                    onChange={(e) => setAnalyticsDays(Number(e.target.value))}
+                    className="px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white"
+                  >
+                    <option value={7}>7 днів</option>
+                    <option value={30}>30 днів</option>
+                    <option value={90}>90 днів</option>
+                  </select>
+                  <button
+                    onClick={loadAnalytics}
+                    disabled={analyticsLoading}
+                    className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-all disabled:opacity-50"
+                  >
+                    {analyticsLoading ? 'Завантаження...' : 'Оновити'}
+                  </button>
+                </div>
+              </div>
+
+              {analytics && (
+                <>
+                  {/* Total Visits */}
+                  <div className="bg-gradient-to-r from-orange-500/20 to-orange-600/20 p-6 rounded-xl border border-orange-500/30">
+                    <h3 className="text-lg text-gray-300 mb-2">Всього відвідувань</h3>
+                    <p className="text-5xl font-bold text-orange-500">{analytics.total_visits}</p>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {/* Top Pages */}
+                    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+                      <h3 className="text-xl font-bold text-white mb-4">Популярні сторінки</h3>
+                      <div className="space-y-3">
+                        {analytics.top_pages.map((item, index) => (
+                          <div key={index} className="flex justify-between items-center">
+                            <span className="text-gray-300">{item.page}</span>
+                            <span className="text-orange-500 font-semibold">{item.visits}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Top Referrers */}
+                    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+                      <h3 className="text-xl font-bold text-white mb-4">Звідки приходять</h3>
+                      <div className="space-y-3">
+                        {analytics.top_referrers.map((item, index) => (
+                          <div key={index} className="flex justify-between items-center">
+                            <span className="text-gray-300">{item.source}</span>
+                            <span className="text-orange-500 font-semibold">{item.visits}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Top Cities */}
+                  {analytics.top_cities.length > 0 && (
+                    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+                      <h3 className="text-xl font-bold text-white mb-4">Міста відвідувачів</h3>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        {analytics.top_cities.map((item, index) => (
+                          <div key={index} className="flex justify-between items-center">
+                            <span className="text-gray-300">{item.city}</span>
+                            <span className="text-orange-500 font-semibold">{item.visits}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Daily Visits Chart */}
+                  <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <h3 className="text-xl font-bold text-white mb-4">Відвідування по днях</h3>
+                    <div className="space-y-2">
+                      {analytics.daily_visits.slice(-14).map((item, index) => (
+                        <div key={index} className="flex items-center gap-3">
+                          <span className="text-gray-400 text-sm w-24">{item.date}</span>
+                          <div className="flex-1 bg-white/10 rounded-full h-6 relative">
+                            <div 
+                              className="bg-orange-500 h-full rounded-full transition-all"
+                              style={{width: `${(item.visits / Math.max(...analytics.daily_visits.map(d => d.visits))) * 100}%`}}
+                            />
+                            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-white font-semibold">
+                              {item.visits}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {!analytics && !analyticsLoading && (
+                <div className="text-center text-gray-400 py-12">
+                  <p>Натисніть "Оновити" щоб завантажити статистику</p>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Calculator Tab */}
           {activeTab === 'calculator' && (
             <div className="space-y-6">
