@@ -152,26 +152,36 @@ const HomePage = () => {
             {mockServices.map((service) => {
               const IconComponent = iconMap[service.icon];
               // Визначаємо куди веде кожна послуга
-              const getServiceLink = (id) => {
-                switch(id) {
+              const getServiceLink = (service) => {
+                // Якщо є поле link в даних услуги, використовуємо його
+                if (service.link) {
+                  return service.link;
+                }
+                // Інакше використовуємо старий маппінг за id
+                switch(service.id) {
                   case 1: return '/laptops';
                   case 2: return '/laptop-cleaning';
                   case 3: return '/phones';
-                  case 4: return '/console-cleaning'; // Обслуговування консолей
-                  case 5: return '/console-cleaning'; // Обслуговування консолей
-                  case 6: return '#services'; // Оновлення
-                  case 7: return '#services'; // Збірка ПК
-                  case 8: return '#services'; // Ремонт зарядних станцій
+                  case 4: return '/console-cleaning';
+                  case 5: return '/console-cleaning';
+                  case 6: return '#services';
+                  case 7: return '#services';
+                  case 8: return '#services';
                   default: return '#services';
                 }
               };
               
               return (
                 <Link 
-                  to={getServiceLink(service.id)} 
+                  to={getServiceLink(service)} 
                   key={service.id} 
                   className="glass-card p-6 group hover:scale-105 transition-all duration-300 cursor-pointer block"
                 >
+                  {service.image && (
+                    <div className="w-full h-32 mb-4 rounded-lg overflow-hidden">
+                      <img src={service.image} alt={service.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                    </div>
+                  )}
                   <div className="w-16 h-16 bg-gradient-to-br from-orange-500/20 to-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                     <IconComponent className="w-8 h-8 text-orange-500 icon-glow" />
                   </div>
