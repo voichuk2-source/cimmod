@@ -557,10 +557,15 @@ const AdminPage = () => {
         {/* Tabs */}
         <div className="bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 mb-6">
           <div className="flex gap-2 p-2 overflow-x-auto">
-            {['services', 'prices', 'carousel', 'gallery', 'calculator', 'social', 'content'].map((tab) => (
+            {['services', 'prices', 'carousel', 'gallery', 'analytics', 'calculator', 'social', 'content'].map((tab) => (
               <button
                 key={tab}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  setActiveTab(tab);
+                  if (tab === 'analytics' && !analytics) {
+                    loadAnalytics();
+                  }
+                }}
                 className={`px-6 py-3 rounded-lg font-medium transition-all whitespace-nowrap ${
                   activeTab === tab
                     ? 'bg-orange-500 text-white'
@@ -571,6 +576,7 @@ const AdminPage = () => {
                 {tab === 'prices' && 'Цены'}
                 {tab === 'carousel' && 'Карусель'}
                 {tab === 'gallery' && 'Галерея'}
+                {tab === 'analytics' && 'Аналітика'}
                 {tab === 'calculator' && 'Калькулятор'}
                 {tab === 'social' && 'Соц. сети'}
                 {tab === 'content' && 'Контент'}
