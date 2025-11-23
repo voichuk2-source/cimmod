@@ -110,6 +110,20 @@ const AdminPage = () => {
         const calcData = await calcRes.json();
         setCalculatorData(calcData);
       }
+
+      // Load carousel
+      const carouselRes = await fetch(`${API_URL}/api/carousel`);
+      if (carouselRes.ok) {
+        const carouselData = await carouselRes.json();
+        setCarousel(carouselData.length > 0 ? carouselData : []);
+      }
+
+      // Load gallery
+      const galleryRes = await fetch(`${API_URL}/api/gallery`);
+      if (galleryRes.ok) {
+        const galleryData = await galleryRes.json();
+        setGallery(galleryData.length > 0 ? galleryData : []);
+      }
     } catch (error) {
       console.error('Error loading data:', error);
     }
